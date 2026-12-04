@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { FileCode2, X } from 'lucide-react';
 import type { CardData } from '../types/cards';
 import { extractCardsFromMarkdown } from '../lib/cardParser';
@@ -27,30 +27,63 @@ export const MarkdownImportModal: React.FC<MarkdownImportModalProps> = ({
 }) => {
   const [markdown, setMarkdown] = useState(EXAMPLE_SNIPPET);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   const detected = useMemo(
     () => extractCardsFromMarkdown(markdown, 'Importado via Markdown'),
     [markdown]
   );
 
   return (
-    <div className="no-print fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[#fbf8f1] border border-[#7d684f]/40 rounded-xl shadow-2xl max-w-2xl w-full overflow-hidden flex flex-col">
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#7d684f]/25 bg-[#f2eadb]">
-          <div className="flex items-center gap-2">
-            <FileCode2 size={18} className="text-[#9b3123]" />
+    <div
+      className="no-print fixed inset-0 z-50 backdrop-blur-sm flex items-center justify-center p-4"
+      style={{ background: 'var(--ui-backdrop)' }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="md-import-title"
+        className="ui-panel-strong animate-ui-modal rounded-2xl max-w-2xl w-full overflow-hidden flex flex-col"
+      >
+        <div
+          className="flex items-center justify-between px-5 py-3.5 border-b"
+          style={{
+            borderColor: 'var(--ui-divider)',
+            background: 'var(--ui-surface-subtle)',
+          }}
+        >
+          <div className="flex items-center gap-2.5">
+            <FileCode2 size={18} style={{ color: 'var(--ui-accent)' }} />
             <div>
-              <h2 className="font-medieval font-bold text-base text-[#2c2219]">
+              <h2
+                id="md-import-title"
+                className="font-medieval font-bold text-base leading-tight"
+              >
                 Colar Blocos <code>```card</code> do Obsidian
               </h2>
-              <p className="text-xs text-[#6b5e4f]">
-                Cole uma nota inteira ou um ou mais blocos <code>```card</code> — eles serão convertidos e selecionados automaticamente.
+              <p className="text-xs mt-0.5" style={{ color: 'var(--ui-muted)' }}>
+                Cole uma nota inteira ou um ou mais blocos <code>```card</code> — eles
+                serão convertidos e selecionados automaticamente.
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-black/10 text-[#5d5347]"
+            aria-label="Fechar modal (Esc)"
+            className="ui-btn-ghost p-1.5 rounded-lg"
           >
             <X size={18} />
           </button>
@@ -61,16 +94,22 @@ export const MarkdownImportModal: React.FC<MarkdownImportModalProps> = ({
             rows={12}
             value={markdown}
             onChange={(e) => setMarkdown(e.target.value)}
-            className="w-full font-mono text-xs rounded-lg border border-[#7d684f]/40 bg-white p-3 focus:outline-none focus:border-[#9b3123]"
+            className="ui-input w-full font-mono text-xs rounded-xl p-3"
             placeholder="Cole seus blocos ```card aqui..."
           />
 
-          <div className="flex items-center justify-between text-xs bg-[#f2eadb] px-3 py-2 rounded-lg border border-[#7d684f]/25">
-            <span className="text-[#4b4135]">
+          <div
+            className="flex items-center justify-between text-xs px-3 py-2 rounded-lg border"
+            style={{
+              background: 'var(--ui-surface-subtle)',
+              borderColor: 'var(--ui-border)',
+            }}
+          >
+            <span>
               Cartas detectadas:{' '}
-              <strong className="text-[#9b3123]">{detected.length}</strong>
+              <strong style={{ color: 'var(--ui-accent)' }}>{detected.length}</strong>
               {detected.length > 0 && (
-                <span className="ml-2 text-[#6b5e4f]">
+                <span className="ml-2" style={{ color: 'var(--ui-muted)' }}>
                   ({detected.map((c) => c.titulo).join(', ')})
                 </span>
               )}
@@ -78,11 +117,17 @@ export const MarkdownImportModal: React.FC<MarkdownImportModalProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#7d684f]/25 bg-[#f7f2e6]">
+        <div
+          className="flex items-center justify-end gap-2 px-5 py-3 border-t"
+          style={{
+            borderColor: 'var(--ui-divider)',
+            background: 'var(--ui-surface-subtle)',
+          }}
+        >
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg text-xs font-semibold text-[#5d5347] hover:bg-black/5"
+            className="ui-btn-ghost px-4 py-1.5 rounded-lg text-xs font-semibold"
           >
             Cancelar
           </button>
@@ -90,7 +135,7 @@ export const MarkdownImportModal: React.FC<MarkdownImportModalProps> = ({
             type="button"
             disabled={detected.length === 0}
             onClick={() => onImport(detected)}
-            className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#9b3123] hover:bg-[#7e2519] disabled:opacity-40 text-white"
+            className="ui-btn-accent px-4 py-1.5 rounded-lg text-xs font-bold"
           >
             Adicionar {detected.length} {detected.length === 1 ? 'Carta' : 'Cartas'}
           </button>

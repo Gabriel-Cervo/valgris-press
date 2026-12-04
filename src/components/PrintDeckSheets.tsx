@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { AlertTriangle, FlipHorizontal2, Pencil } from 'lucide-react';
 import type { CardData, CardSize, ElementType, PrintSettings } from '../types/cards';
 import {
   A4_HEIGHT_MM,
@@ -17,7 +18,9 @@ interface PrintDeckSheetsProps {
   size: CardSize;
   settings: PrintSettings;
   previewZoom: number;
+  previewSide?: 'front' | 'back';
   customRitualBacks?: Partial<Record<ElementType, string>>;
+  onEditCard?: (card: CardData) => void;
 }
 
 const CropMarksOverlay: React.FC<{
@@ -78,7 +81,12 @@ const CropMarksOverlay: React.FC<{
 
   // Top & Bottom vertical crop marks
   for (const x of xs) {
-    lines.push({ x1: x, y1: Math.max(0.5, minY - gap - markLen), x2: x, y2: Math.max(0.5, minY - gap) });
+    lines.push({
+      x1: x,
+      y1: Math.max(0.5, minY - gap - markLen),
+      x2: x,
+      y2: Math.max(0.5, minY - gap),
+    });
     lines.push({
       x1: x,
       y1: Math.min(A4_HEIGHT_MM - 0.5, maxY + gap),
@@ -88,7 +96,12 @@ const CropMarksOverlay: React.FC<{
   }
   // Left & Right horizontal crop marks
   for (const y of ys) {
-    lines.push({ x1: Math.max(0.5, minX - gap - markLen), y1: y, x2: Math.max(0.5, minX - gap), y2: y });
+    lines.push({
+      x1: Math.max(0.5, minX - gap - markLen),
+      y1: y,
+      x2: Math.max(0.5, minX - gap),
+      y2: y,
+    });
     lines.push({
       x1: Math.min(A4_WIDTH_MM - 0.5, maxX + gap),
       y1: y,
@@ -97,21 +110,32 @@ const CropMarksOverlay: React.FC<{
     });
   }
 
+  // Dual-contrast strokes: subtle light halo underneath + crisp dark ink on top
+  // Ensures visibility on both white A4 margins and dark bleed edges.
   return (
     <svg
       viewBox={`0 0 ${A4_WIDTH_MM} ${A4_HEIGHT_MM}`}
       className="absolute inset-0 w-full h-full pointer-events-none z-30"
     >
       {lines.map((l, i) => (
-        <line
-          key={i}
-          x1={l.x1}
-          y1={l.y1}
-          x2={l.x2}
-          y2={l.y2}
-          stroke="#2b2520"
-          strokeWidth="0.22"
-        />
+        <g key={i}>
+          <line
+            x1={l.x1}
+            y1={l.y1}
+            x2={l.x2}
+            y2={l.y2}
+            stroke="rgba(255, 255, 255, 0.72)"
+            strokeWidth="0.52"
+          />
+          <line
+            x1={l.x1}
+            y1={l.y1}
+            x2={l.x2}
+            y2={l.y2}
+            stroke="#2b2520"
+            strokeWidth="0.22"
+          />
+        </g>
       ))}
     </svg>
   );
@@ -124,9 +148,30 @@ const CardSlotBox: React.FC<{
   bleed: boolean;
   customRitualBacks?: Partial<Record<ElementType, string>>;
   bleedEdges?: { top: number; right: number; bottom: number; left: number };
-}> = ({ card, side, size, bleed, customRitualBacks, bleedEdges }) => {
+  onEditCard?: (card: CardData) => void;
+  allowIndividualFlip?: boolean;
+  isFlipped?: boolean;
+  onToggleFlip?: () => void;
+}> = ({
+  card,
+  side,
+  size,
+  bleed,
+  customRitualBacks,
+  bleedEdges,
+  onEditCard,
+  allowIndividualFlip,
+  isFlipped,
+  onToggleFlip,
+}) => {
   const spec = CARD_SIZE_SPECS[size];
   const palette = ELEMENT_PALETTES[card.elemento];
+  const effectiveSide: 'front' | 'back' = isFlipped
+    ? side === 'front'
+      ? 'back'
+      : 'front'
+    : side;
+
   const b = bleedEdges ?? {
     top: bleed ? BLEED_MM : 0,
     right: bleed ? BLEED_MM : 0,
@@ -135,7 +180,7 @@ const CardSlotBox: React.FC<{
   };
 
   const bleedBg =
-    side === 'back'
+    effectiveSide === 'back'
       ? card.tipo === 'boato'
         ? '#241c16'
         : palette.backBg
@@ -143,6 +188,7 @@ const CardSlotBox: React.FC<{
 
   return (
     <div
+      className="group/slot"
       style={{
         width: `${spec.widthMm + b.left + b.right}mm`,
         height: `${spec.heightMm + b.top + b.bottom}mm`,
@@ -156,6 +202,10 @@ const CardSlotBox: React.FC<{
       }}
     >
       <div
+        onClick={() => onEditCard?.(card)}
+        role={onEditCard ? 'button' : undefined}
+        title={onEditCard ? `Clique para editar "${card.titulo}"` : undefined}
+        className={onEditCard ? 'cursor-pointer' : undefined}
         style={{
           width: `${spec.widthMm}mm`,
           height: `${spec.heightMm}mm`,
@@ -164,10 +214,41 @@ const CardSlotBox: React.FC<{
           boxShadow: bleed ? 'none' : 'inset 0 0 0 0.15mm rgba(60,49,39,0.22)',
         }}
       >
-        {side === 'front' ? (
+        {effectiveSide === 'front' ? (
           <CardFace card={card} displaySize={size} />
         ) : (
           <CardBack card={card} customRitualBacks={customRitualBacks} />
+        )}
+
+        {/* Screen-only subtle hover overlay with quick actions */}
+        {onEditCard && (
+          <div className="no-print opacity-0 group-hover/slot:opacity-100 transition-opacity duration-150 absolute inset-0 bg-black/22 flex items-start justify-end p-1.5 gap-1 z-20">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onEditCard(card);
+              }}
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-semibold bg-[#141b18]/92 text-[#f3efe6] hover:bg-[#c9954c] hover:text-[#141b18] shadow-md transition-colors"
+            >
+              <Pencil size={10} />
+              <span>Editar</span>
+            </button>
+            {allowIndividualFlip && onToggleFlip && (
+              <button
+                type="button"
+                title="Alternar frente/verso desta carta na prévia"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onToggleFlip();
+                }}
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-semibold bg-[#141b18]/92 text-[#f3efe6] hover:bg-[#c9954c] hover:text-[#141b18] shadow-md transition-colors"
+              >
+                <FlipHorizontal2 size={10} />
+                <span>{effectiveSide === 'front' ? 'Verso' : 'Frente'}</span>
+              </button>
+            )}
+          </div>
         )}
       </div>
     </div>
@@ -179,27 +260,54 @@ export const PrintDeckSheets: React.FC<PrintDeckSheetsProps> = ({
   size,
   settings,
   previewZoom,
+  previewSide = 'front',
   customRitualBacks,
+  onEditCard,
 }) => {
+  const [flippedSlots, setFlippedSlots] = useState<Record<string, boolean>>({});
   const sheets = buildPrintSheets(cards, size, settings.mode);
   const spec = CARD_SIZE_SPECS[size];
   const bleedPad = settings.bleed ? BLEED_MM : 0;
 
+  const toggleSlotFlip = (slotKey: string) => {
+    setFlippedSlots((prev) => ({ ...prev, [slotKey]: !prev[slotKey] }));
+  };
+
   if (sheets.length === 0) {
     return (
-      <div className="no-print text-center py-16 px-6 text-[#6b5e4f]">
-        <p className="font-medieval text-lg text-[#3c3127]">
+      <div className="no-print text-center py-20 px-6" style={{ color: 'var(--ui-muted)' }}>
+        <p className="font-medieval text-lg" style={{ color: 'var(--ui-text)' }}>
           Nenhuma carta selecionada para impressão
         </p>
         <p className="text-sm mt-1">
-          Marque uma ou mais cartas na lista lateral para montar as folhas A4.
+          Marque uma ou mais cartas na barra lateral para montar as folhas A4.
         </p>
       </div>
     );
   }
 
+  const showMiniBleedWarning = settings.bleed && size === 'mini';
+
   return (
     <div className="a4-preview-wrapper">
+      {showMiniBleedWarning && (
+        <div
+          className="no-print max-w-[760px] w-full rounded-xl px-3.5 py-2 text-xs flex items-center gap-2.5 animate-ui-up"
+          style={{
+            background: 'var(--ui-warn-bg)',
+            border: '1px solid var(--ui-warn-border)',
+            color: 'var(--ui-warn-text)',
+          }}
+        >
+          <AlertTriangle size={15} className="shrink-0" />
+          <span>
+            <strong>Preflight A4:</strong> Mini Euro 4×4 com sangria (+3 mm) ocupa{' '}
+            <strong>296 mm</strong> de altura (margem A4 de <strong>0,5 mm</strong>) — verifique
+            impressão sem bordas na sua impressora ou desative a sangria.
+          </span>
+        </div>
+      )}
+
       {sheets.map((sheet: PrintSheet) => {
         const isGutter = sheet.kind === 'gutter';
         const pairGap = isGutter && spec.gutterPairsPerRow > 1 ? 4 : 0;
@@ -213,6 +321,9 @@ export const PrintDeckSheets: React.FC<PrintDeckSheetsProps> = ({
         const offsetX = (A4_WIDTH_MM - gridW) / 2;
         const offsetY = (A4_HEIGHT_MM - gridH) / 2;
 
+        const isSleeveInspectingBack =
+          settings.mode === 'sleeve' && sheet.kind === 'front' && previewSide === 'back';
+
         return (
           <div
             key={sheet.sheetNumber}
@@ -223,15 +334,18 @@ export const PrintDeckSheets: React.FC<PrintDeckSheetsProps> = ({
             }}
           >
             <div
-              className="no-print absolute -top-6 left-0 right-0 flex items-center justify-between text-[11px] font-medium text-[#5d5347]"
+              className="no-print absolute -top-6 left-0 right-0 flex items-center justify-between text-[11px] font-medium"
+              style={{ color: 'var(--ui-sheet-caption)' }}
             >
               <span>
                 Folha {sheet.sheetNumber} de {sheets.length} ·{' '}
-                {sheet.kind === 'front'
-                  ? 'Frente'
-                  : sheet.kind === 'back'
-                    ? 'Verso (Espelhado Horizontalmente)'
-                    : 'Gutter Fold (Dobra em Sanfona)'}
+                {isSleeveInspectingBack
+                  ? 'Prévia do Verso (modo Sleeve imprime só Frente)'
+                  : sheet.kind === 'front'
+                    ? 'Frente'
+                    : sheet.kind === 'back'
+                      ? 'Verso (Espelhado Horizontalmente)'
+                      : 'Gutter Fold (Dobra em Sanfona)'}
               </span>
               <span className="tabular-nums">
                 A4 210 × 297 mm · {spec.label}
@@ -246,8 +360,8 @@ export const PrintDeckSheets: React.FC<PrintDeckSheetsProps> = ({
             >
               {/* Subtle sheet footer outside trim area */}
               <div
-                className="absolute bottom-[1.8mm] left-[8mm] right-[8mm] flex justify-between text-[6px] text-[#8a7d6c] font-sans pointer-events-none"
-                style={{ opacity: settings.bleed && size === 'mini' ? 0 : 0.7 }}
+                className="absolute bottom-[1.8mm] left-[8mm] right-[8mm] flex justify-between text-[7px] text-[#7a6d5d] font-sans pointer-events-none"
+                style={{ opacity: settings.bleed && size === 'mini' ? 0 : 0.78 }}
               >
                 <span>
                   Valgris Press · Folha {sheet.sheetNumber}/{sheets.length} ·{' '}
@@ -307,6 +421,7 @@ export const PrintDeckSheets: React.FC<PrintDeckSheetsProps> = ({
                           right: 0,
                         }}
                         customRitualBacks={customRitualBacks}
+                        onEditCard={onEditCard}
                       />
                       <CardSlotBox
                         card={pair.card}
@@ -320,6 +435,7 @@ export const PrintDeckSheets: React.FC<PrintDeckSheetsProps> = ({
                           right: bleedPad,
                         }}
                         customRitualBacks={customRitualBacks}
+                        onEditCard={onEditCard}
                       />
                       {/* Central dashed fold crease */}
                       <div
@@ -346,22 +462,31 @@ export const PrintDeckSheets: React.FC<PrintDeckSheetsProps> = ({
                     gridTemplateRows: `repeat(${sheet.rows}, ${cellH}mm)`,
                   }}
                 >
-                  {sheet.slots.map((slot, idx) => (
-                    <div
-                      key={idx}
-                      style={{ width: `${cellW}mm`, height: `${cellH}mm` }}
-                    >
-                      {slot.card ? (
-                        <CardSlotBox
-                          card={slot.card}
-                          side={slot.side}
-                          size={size}
-                          bleed={settings.bleed}
-                          customRitualBacks={customRitualBacks}
-                        />
-                      ) : null}
-                    </div>
-                  ))}
+                  {sheet.slots.map((slot, idx) => {
+                    const slotKey = `${sheet.sheetNumber}-${idx}`;
+                    const effectiveBaseSide: 'front' | 'back' =
+                      isSleeveInspectingBack ? 'back' : slot.side;
+                    return (
+                      <div
+                        key={idx}
+                        style={{ width: `${cellW}mm`, height: `${cellH}mm` }}
+                      >
+                        {slot.card ? (
+                          <CardSlotBox
+                            card={slot.card}
+                            side={effectiveBaseSide}
+                            size={size}
+                            bleed={settings.bleed}
+                            customRitualBacks={customRitualBacks}
+                            onEditCard={onEditCard}
+                            allowIndividualFlip={settings.mode === 'sleeve'}
+                            isFlipped={Boolean(flippedSlots[slotKey])}
+                            onToggleFlip={() => toggleSlotFlip(slotKey)}
+                          />
+                        ) : null}
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>

@@ -40,10 +40,10 @@ export const CardBack: React.FC<CardBackProps> = ({ card, customRitualBacks }) =
         >
           <span className="font-medieval font-bold text-[14px] text-[#fbeee8]">V</span>
         </div>
-        <div className="font-medieval text-[8px] tracking-[0.2em] uppercase text-[#e8d2a6]">
+        <div className="font-medieval text-[8.5px] tracking-[0.18em] uppercase text-[#e8d2a6]">
           Boato Secreto
         </div>
-        <div className="font-book italic text-[6.8px] opacity-75 mt-0.5 text-center px-2">
+        <div className="font-sans font-medium text-[7.2px] opacity-85 mt-0.5 text-center px-2">
           Vosges · Século XIII
         </div>
       </div>

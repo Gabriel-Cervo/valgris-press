@@ -2,20 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --vp-bg: #efe9dc;
-  --vp-desk: #ddd5c4;
-  --vp-surface: #fbf8f1;
-  --vp-surface-strong: #ffffff;
-  --vp-surface-subtle: #f1eadc;
-  --vp-border: rgba(68, 56, 42, 0.18);
-  --vp-border-strong: rgba(68, 56, 42, 0.34);
-  --vp-text: #1c1915;
-  --vp-muted: #5d5347;
-  --vp-accent: #9b3123;
-  --vp-accent-hover: #7e2519;
-  --vp-accent-soft: rgba(155, 49, 35, 0.11);
-  --vp-gold: #a8792c;
+/* ========================================================
+   DUAL THEME TOKENS (Espelho do Hexcrawl 3D)
+   - Dark:  Floresta & Tinta Escura
+   - Light: Cartografia Clara
+   Folhas A4 físicas permanecem sempre em papel claro fiel.
+   ======================================================== */
+
+:root,
+[data-theme='dark'] {
+  --ui-bg: #111714;
+  --ui-desk: #0e1411;
+  --ui-desk-dot: rgba(226, 216, 195, 0.06);
+  --ui-surface: rgba(20, 27, 24, 0.94);
+  --ui-surface-strong: #17201c;
+  --ui-surface-subtle: #1f2b25;
+  --ui-surface-hover: rgba(243, 239, 230, 0.08);
+  --ui-border: rgba(226, 216, 195, 0.16);
+  --ui-border-strong: rgba(226, 216, 195, 0.3);
+  --ui-divider: rgba(226, 216, 195, 0.12);
+  --ui-text: #f3efe6;
+  --ui-muted: #b5ae9d;
+  --ui-accent: #c9954c;
+  --ui-accent-hover: #d8a55d;
+  --ui-accent-soft: rgba(201, 149, 76, 0.18);
+  --ui-accent-text: #141b18;
+  --ui-segment-bg: rgba(255, 255, 255, 0.06);
+  --ui-segment-active: rgba(201, 149, 76, 0.24);
+  --ui-segment-active-text: #f8e8c8;
+  --ui-backdrop: rgba(10, 15, 13, 0.74);
+  --ui-shadow: 0 20px 44px rgba(5, 10, 8, 0.48), 0 1px 2px rgba(5, 10, 8, 0.3);
+  --ui-sheet-shadow: 0 26px 64px rgba(0, 0, 0, 0.56), 0 4px 14px rgba(0, 0, 0, 0.36);
+  --ui-sheet-caption: #b5ae9d;
+  --ui-danger-bg: rgba(185, 58, 58, 0.18);
+  --ui-danger-border: rgba(239, 107, 107, 0.35);
+  --ui-danger-text: #fecaca;
+  --ui-warn-bg: rgba(201, 149, 76, 0.16);
+  --ui-warn-border: rgba(201, 149, 76, 0.42);
+  --ui-warn-text: #f9dfa8;
+}
+
+[data-theme='light'] {
+  --ui-bg: #efe9dc;
+  --ui-desk: #d9d0be;
+  --ui-desk-dot: rgba(54, 48, 39, 0.08);
+  --ui-surface: rgba(247, 244, 237, 0.96);
+  --ui-surface-strong: #fbf9f4;
+  --ui-surface-subtle: #ebe4d6;
+  --ui-surface-hover: rgba(28, 25, 21, 0.07);
+  --ui-border: rgba(54, 48, 39, 0.18);
+  --ui-border-strong: rgba(54, 48, 39, 0.34);
+  --ui-divider: rgba(54, 48, 39, 0.12);
+  --ui-text: #1c1915;
+  --ui-muted: #585046;
+  --ui-accent: #9b3123;
+  --ui-accent-hover: #83271b;
+  --ui-accent-soft: rgba(155, 49, 35, 0.11);
+  --ui-accent-text: #ffffff;
+  --ui-segment-bg: rgba(54, 48, 39, 0.08);
+  --ui-segment-active: #ffffff;
+  --ui-segment-active-text: #1c1915;
+  --ui-backdrop: rgba(24, 20, 14, 0.52);
+  --ui-shadow: 0 18px 40px rgba(24, 20, 14, 0.22), 0 1px 2px rgba(24, 20, 14, 0.12);
+  --ui-sheet-shadow: 0 20px 50px rgba(32, 24, 15, 0.24), 0 2px 8px rgba(32, 24, 15, 0.14);
+  --ui-sheet-caption: #4b4135;
+  --ui-danger-bg: rgba(155, 49, 35, 0.1);
+  --ui-danger-border: rgba(155, 49, 35, 0.32);
+  --ui-danger-text: #83271b;
+  --ui-warn-bg: rgba(175, 114, 24, 0.12);
+  --ui-warn-border: rgba(175, 114, 24, 0.38);
+  --ui-warn-text: #734406;
 }
 
 * {
@@ -27,11 +83,16 @@ body,
 #root {
   margin: 0;
   padding: 0;
-  min-height: 100%;
-  background: var(--vp-bg);
-  color: var(--vp-text);
+  width: 100%;
+  height: 100%;
+  background: var(--ui-bg);
+  color: var(--ui-text);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .font-medieval {
@@ -40,6 +101,134 @@ body,
 
 .font-book {
   font-family: 'Crimson Pro', 'EB Garamond', Georgia, serif;
+}
+
+/* Studio UI surfaces */
+.ui-panel {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-text);
+  box-shadow: var(--ui-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ui-panel-strong {
+  background: var(--ui-surface-strong);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-text);
+  box-shadow: var(--ui-shadow);
+}
+
+.ui-desk-stage {
+  background-color: var(--ui-desk);
+  background-image: radial-gradient(var(--ui-desk-dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.ui-input {
+  background: var(--ui-surface-subtle);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-text);
+  transition:
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-input:focus {
+  outline: none;
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 2px var(--ui-accent-soft);
+}
+
+.ui-input::placeholder {
+  color: var(--ui-muted);
+  opacity: 0.78;
+}
+
+.ui-btn-ghost {
+  color: var(--ui-text);
+  transition:
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-btn-ghost:hover:not(:disabled) {
+  background: var(--ui-surface-hover);
+}
+
+.ui-btn-accent {
+  background: var(--ui-accent);
+  color: var(--ui-accent-text);
+  transition:
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-btn-accent:hover:not(:disabled) {
+  background: var(--ui-accent-hover);
+}
+
+.ui-btn-accent:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ui-btn-accent:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 1px;
+}
+
+@keyframes uiFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes uiModalPop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-ui-up {
+  animation: uiFadeUp 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ui-modal {
+  animation: uiModalPop 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ui-up,
+  .animate-ui-modal {
+    animation: none;
+  }
+  .ui-input,
+  .ui-btn-ghost,
+  .ui-btn-accent {
+    transition: none;
+  }
 }
 
 /* ========================
@@ -64,9 +253,7 @@ body,
 
 @media screen {
   .a4-sheet {
-    box-shadow:
-      0 20px 50px rgba(32, 24, 15, 0.24),
-      0 2px 8px rgba(32, 24, 15, 0.14);
+    box-shadow: var(--ui-sheet-shadow);
     border-radius: 2px;
   }
 
@@ -74,8 +261,8 @@ body,
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 24px;
-    padding: 24px 16px 64px;
+    gap: 28px;
+    padding: 28px 20px 88px;
   }
 
   /* Pocketmod screen preview stays comfortable in landscape */
@@ -96,27 +283,26 @@ body,
 @media print {
   html,
   body,
-  #root {
-    width: 210mm;
-    height: auto;
+  #root,
+  .app-shell,
+  .app-workspace,
+  .print-only-container {
+    display: block !important;
+    position: static !important;
+    width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
     background: #ffffff !important;
+    background-image: none !important;
     margin: 0 !important;
     padding: 0 !important;
     overflow: visible !important;
+    transform: none !important;
   }
 
   .no-print {
     display: none !important;
-  }
-
-  .print-only-container {
-    display: block !important;
-    position: static !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    transform: none !important;
-    width: 210mm !important;
   }
 
   .a4-preview-wrapper {
@@ -166,8 +352,8 @@ body,
 
 /* Subtle custom scrollbars for studio panels */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -175,10 +361,10 @@ body,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(68, 56, 42, 0.24);
+  background: var(--ui-border-strong);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(68, 56, 42, 0.4);
+  background: var(--ui-muted);
 }

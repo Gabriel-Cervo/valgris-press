@@ -1,26 +1,191 @@
-# Valgris Press — Ateliê de Impressão (França Medieval · OP2)
+# Valgris Press — Ateliê de Impressão A4 para RPG de Mesa
 
-App web local de impressão em **PDF A4 (210 × 297 mm)** em escala 100% para a campanha **França Medieval** (*Ordem Paranormal 2 — Playtest Beta 1.2*).
+Estúdio web *Print-and-Play* em escala física exata (`mm` sobre folha A4 `210 × 297 mm`) para gerar cartas, fichas de base, livretos *Pocketmod* e cavaletes dobráveis (*Tent Cards*) prontos para imprimir ou exportar em PDF direto do navegador — com sincronização automática a partir de um vault **Obsidian** via blocos ```` ```card ````.
 
-## Comandos
+Idealizado originalmente para a campanha *França Medieval (Vosges do Norte, Século XIII)* em **Ordem Paranormal 2 (Playtest Beta 1.2 + Homebrew)**, mas arquitetado para criar, editar, importar e imprimir cartas de qualquer mesa ou campanha.
+
+---
+
+## Prints do funcionamento
+
+### Estúdio em Dark Mode (*Floresta & Tinta Escura*) — Itens & Consumíveis (Poker 3×3)
+A folha A4 permanece sempre em papel fiel à impressão sobre uma mesa escura de estúdio. A barra lateral traz busca instantânea, seleção em lote (`Shift+Clique`) e criação/importação de cartas, enquanto a HUD flutuante controla zoom, ajuste automático (*Fit*), frente/verso e recolhimento da sidebar.
+
+![Estúdio em Dark Mode — Baralho de Itens Poker 3×3](./docs/screenshots/studio-dark-itens.png)
+
+### Light Mode (*Cartografia Clara*) — Rituais em Gutter Fold com Versos SVG Elementais
+Alternador Claro/Escuro no canto superior direito (mesma identidade visual irmã do *Hexcrawl 3D*). No modo **Gutter Fold (Sanfona)**, cada ritual sai pareado lado a lado com seu verso SVG autoral simétrico por elemento (*Sangue, Morte, Conhecimento, Energia e Medo*), com faixa compacta no topo para personalizar qualquer elemento com PNG/JPG próprio.
+
+![Light Mode — Rituais em Gutter Fold com Versos SVG Elementais](./docs/screenshots/studio-light-rituais-gutter.png)
+
+### Castelo de Valgris — Prancha A4 Dobrável da Base + Biblioteca Infinita
+Em modo foco (sidebar recolhida), a Prancha A4 dobrável ao meio reúne a **Trilha de Nível de Atenção (`0–6`)**, Tesouro em Moedas de Prata, Dado de Suprimento, tabela `1d8` de complicações no castelo e a cola completa dos **22 Arcanos Maiores** da Biblioteca Infinita.
+
+![Castelo de Valgris — Prancha A4 da Base e Biblioteca Infinita](./docs/screenshots/castle-base-board.png)
+
+### Mesa & Bolso — Pocketmod OP2 Beta 1.2 (8 Painéis A7 em 1 Folha A4)
+Guia de bolso de regras do *Playtest Beta 1.2* em 1 única folha A4 dobrável sem grampeador: mostra as linhas de dobra, a fenda central vermelha (*"Corte apenas esta linha central"*) e rotaciona automaticamente para A4 retrato no momento da impressão.
+
+![Pocketmod OP2 Beta 1.2 — 8 Painéis A7 em 1 Folha A4](./docs/screenshots/pocketmod-op2.png)
+
+### Mesa & Bolso — Cavaletes Dobráveis (Tent Cards dos PJs + Membrana)
+Folha A4 2×2 com 4 cavaletes (`96 × 136 mm` cada) trazendo o **Lado do Mestre invertido em 180°** (PV, PD, PA, atributos, ataque principal e perícias de destaque) e o **Lado dos Jogadores** com nome e vocação, além de um cavalete opcional de **Estado da Membrana & Contagem Regressiva (`1–5`)** para usar com clipe no topo.
+
+![Cavaletes Dobráveis — Tent Cards dos 4 PJs](./docs/screenshots/tent-cards-cavaletes.png)
+
+### Editor Ao Vivo & Importação ```` ```card ```` do Obsidian
+Editor visual com prévia em tamanho físico real (`Poker`, `Tarot` ou `Mini Euro`), grade visual de 30 ícones, detector automático de excesso de texto (*overflow*), toggle de **Guias de corte e zona segura (`3 mm`)** e botão de 1 clique para copiar o bloco ```` ```card ```` pronto para colar no Obsidian.
+
+![Editor Ao Vivo de Cartas com Guias de 3 mm](./docs/screenshots/card-editor-modal.png)
+
+---
+
+## Principais recursos
+
+- **5 módulos completos em um único estúdio A4:**
+  1. **Itens & Consumíveis:** cartas **Poker 3×3 (`63 × 88 mm`, 9/A4)** com bolinhas de cargas (`○ ○ ○`) ou selo `USO ÚNICO` e suporte a Markdown rico (`**negrito**`, `*itálico*`, `` `código` ``) inclusive no campo de custo.
+  2. **Condições, Lesões & Traumas:** alternável entre **Poker 3×3** e **Mini Euro 4×4 (`45 × 68 mm`, 16/A4)**, com filtros dinâmicos por categoria (*Essenciais*, *Lesões 0 PV*, *Traumas 0 PD*).
+  3. **Rituais:** cartas **Tarot 2×2 (`70 × 120 mm`, 4/A4)** ou **Poker 3×3**, com barra de custo/DT/alcance/execução/duração, lembrete de *Pagar com a Vida* e **5 versos SVG autorais simétricos** (*Sangue*, *Morte*, *Conhecimento*, *Energia* e *Medo*) + upload opcional de PNG/JPG customizado por elemento.
+  4. **Castelo de Valgris:** baralho **Tarot 2×2** das alas do castelo (benefício permanente, vantagem de preparação, linha de morador residente e relógio de treino) + **Prancha A4 Dobrável da Base & Biblioteca Infinita**.
+  5. **Mesa & Bolso:** **Pocketmod OP2 Beta 1.2** (8 painéis A7 em 1 A4), **Mini-Cards de Boatos Secretos (4×4)** e **Tent Cards (Cavaletes 2×2)** sincronizados com as fichas dos PJs.
+- **3 modos profissionais de impressão A4:**
+  - **Sleeve (Só Frente):** ideal para inserir em sleeves opacos padrão `66 × 91 mm` (com opção de inspecionar o verso na tela pela HUD).
+  - **Gutter Fold (Sanfona):** frente e verso pareados lado a lado com linha tracejada de dobra central — zero problema de alinhamento de impressora!
+  - **Duplex (Espelhado):** gera folha de frente + folha de verso espelhada horizontalmente linha por linha para impressão frente e verso (*Borda Longa*).
+- **Motor de corte & preflight:** marcas de corte SVG com **duplo contraste** (halo claro + traço escuro, visíveis sobre margens brancas ou sangrias escuras), sangria opcional `+3 mm`, aviso de preflight para Mini Euro 4×4 com sangria e checklist rápido de pré-impressão no topo.
+- **2 temas de interface alternáveis:** *Floresta & Tinta Escura* (padrão) e *Cartografia Clara*, persistidos em `localStorage`, mantendo as folhas A4 sempre no papel claro real.
+- **Produtividade de estúdio:** clique direto em qualquer carta na folha A4 para editar, seleção em lote por linha inteira + `Shift+Clique`, desfazer exclusão (`5 s`), exportação/importação JSON e atalhos de teclado (`1–5` abas, `/` buscar, `N` nova carta, `+`/`-`/`0` zoom/Fit, `?` atalhos, `Esc` fechar modal).
+
+---
+
+## Stack técnica
+
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons
+- **Tipografia editorial:** `Cinzel` (títulos medievais), `Crimson Pro` (corpo legível em impressão) e `Inter` (rótulos e UI)
+- **Motor de impressão:** CSS `@page` + `@media print` em milímetros exatos (`mm`), SVG vetorial para marcas de corte e versos elementais
+- **Sincronização Obsidian:** `tsx` (`scripts/sync-vault.ts`) varrendo notas `.md` e blocos ```` ```card ```` do vault
+- **Testes:** Vitest (parser ```` ```card ````, paginação A4 / espelhamento Duplex / Gutter Fold e integridade do baralho sincronizado)
+
+---
+
+## Como rodar localmente
+
+### Pré-requisitos
+- Node.js `20+` e `npm`
+
+### Passos
 
 ```bash
-npm run sync:vault   # Lê o vault Obsidian e gera src/data/vault-deck.json
-npm run dev          # Abre o estúdio em http://localhost:5174
-npm test             # Roda os testes unitários (Vitest)
-npm run build        # Valida TypeScript estrito e gera o build de produção
+git clone https://github.com/Gabriel-Cervo/valgris-press.git
+cd valgris-press
+npm install
+npm run sync:vault   # opcional: ressincroniza cartas/PJs/base a partir do vault Obsidian
+npm run dev
 ```
 
-## Módulos
+Abra `http://localhost:5173`.
 
-1. **Itens & Consumíveis** (`Poker 63×88 mm` · 3×3 = 9/A4)
-2. **Condições, Lesões & Traumas** (`Poker 63×88 mm` 3×3 ou `Mini Euro 45×68 mm` 4×4)
-3. **Rituais** (`Tarot 70×120 mm` 2×2 ou `Poker 63×88 mm` 3×3, com versos SVG autorais por elemento e upload opcional de PNG/JPG por elemento)
-4. **Castelo de Valgris** (`Tarot 70×120 mm` 2×2 das Alas + **Prancha A4 Dobrável da Base** com Atenção `0–6`, Pratas e os 22 Arcanos da Biblioteca Infinita)
-5. **Mesa & Bolso** (Pocketmod OP2 Beta 1.2 em 8 painéis A7, Mini-Cards de Boatos Secretos 4×4 e Tent Cards dobráveis 2×2 dos 4 PJs + Membrana & Contagem Regressiva)
+### Testes e build
 
-## Modos de Impressão A4
+```bash
+npm test       # executa a suíte Vitest (parser, geometria A4/Duplex/Gutter e integridade do baralho)
+npm run build  # valida TypeScript (tsc --noEmit) e gera o bundle de produção em dist/
+```
 
-- **Só Frente (`Sleeve 66×91 mm`)**: grade limpa só frente.
-- **Gutter Fold (`Dobra em Sanfona`)**: frente e verso lado a lado com linha central tracejada.
-- **Duplex Espelhado**: folha de frente + folha de verso com colunas espelhadas horizontalmente para impressão frente e verso na borda longa.
+---
+
+## Integração com Obsidian (formato ```` ```card ````)
+
+Qualquer nota do seu vault Obsidian pode declarar cartas imprimíveis usando blocos cercados ```` ```card ````. Você também pode colar blocos direto no app pelo botão **Colar ```` ```card ````** ou gerar blocos prontos no editor clicando em **Copiar ```` ```card ````**.
+
+### Exemplo copiável
+
+````markdown
+```card
+tipo: item
+titulo: Frasco de Água do Solstício
+subtitulo: Consumível · A Noite de Yule
+elemento: conhecimento
+icone: droplet
+custo: "1 ação + **1 PD**"
+cargas: unico
+efeito: Ao aspergir sobre uma soleira ou ferida, concede **+1 passo** no próximo teste de `Disciplina` ou recupera **1d4 PD**.
+flavor: "Colhida na queda d'água que não congelou no solstício."
+tamanho: poker
+```
+````
+
+### Tabela de campos suportados
+
+| Campo | Obrigatório | Valores / Descrição |
+|---|---|---|
+| `tipo` | Sim | `item`, `condicao`, `ritual`, `ala` ou `boato` |
+| `titulo` | Sim | Nome impresso no cabeçalho da carta |
+| `efeito` | Sim* | Regra principal (aceita `**negrito**`, `*itálico*` e `` `código` ``). *Em `ala`, use `beneficio` + `preparo`. |
+| `subtitulo` | Não | Categoria ou origem curta abaixo do título |
+| `elemento` | Não | `mundano` (padrão), `sangue`, `morte`, `conhecimento`, `energia` ou `medo` |
+| `icone` | Não | Um dos 30 ícones disponíveis (`flask`, `flame`, `eye`, `skull`, `book`, `shield`, `key`, `moon`, `zap`, `crown` etc.) |
+| `tamanho` | Não | `poker` (`63×88 mm`), `tarot` (`70×120 mm`) ou `mini` (`45×68 mm`). Padrão automático por `tipo` |
+| `custo` | Não | Custo de uso/PD ou estado da obra (suporta Markdown inline) |
+| `cargas` | Não | Número (`1`–`10`) para bolinhas `○ ○ ○` ou `unico` para selo `USO ÚNICO` *(apenas `item`)* |
+| `flavor` | Não | Frase curta em itálico no rodapé |
+| `circulo`, `dt`, `execucao`, `alcance`, `duracao` | Não | Metadados exibidos na faixa superior de cartas `ritual` |
+| `ativa`, `beneficio`, `preparo`, `relogio` | Não | Campos específicos para cartas `ala` (Castelo) |
+| `codigo`, `categoriaCondicao` | Não | Rótulo (`d20: 11`) e categoria (`essencial`, `lesao` ou `trauma`) para `condicao` |
+
+Para apontar `npm run sync:vault` para outro vault Obsidian, defina a variável `VALGRIS_VAULT_PATH=/caminho/do/seu/vault` antes de rodar o script.
+
+---
+
+## Guia rápido de impressão A4
+
+Ao clicar em **Imprimir / PDF** (ou `Cmd/Ctrl + P`), configure o diálogo do navegador exatamente assim:
+
+1. **Tamanho do papel:** `A4 (210 × 297 mm)`
+2. **Margens:** `Nenhuma` (*None*)
+3. **Escala:** `100%` (desmarque *"Ajustar à página"* para preservar milímetros exatos)
+4. **Opções:** marque **Gráficos de plano de fundo** (*Background graphics*)
+
+### Qual modo escolher?
+
+| Modo | Folhas | Quando usar | Dica de montagem |
+|---|---|---|---|
+| **Sleeve** *(Só Frente)* | Menor consumo | Cartas Poker (`63×88 mm`) em **sleeves opacos `66×91 mm`** | Imprima em papel `180g` (ou `90g` sobre carta de baralho comum dentro do sleeve). |
+| **Gutter Fold** *(Sanfona)* | 1 folha = frente + verso | Rituais, Boatos ou qualquer carta sem sleeve opaco | Recorte o retângulo duplo, dobre no tracejado central, passe cola bastão fina e prensa por 2 min. Alinhamento 100% garantido em qualquer impressora. |
+| **Duplex** *(Espelhado)* | 2 faces (frente + verso) | Impressoras com boa calibração frente e verso | Configure **Frente e verso → Virar na Borda Longa**. Ative **Sangria (+3 mm)** para evitar filetes brancos no corte. |
+
+---
+
+## Estrutura do projeto
+
+```text
+valgris-press/
+├── docs/screenshots/              # Prints usados neste README (1440×900)
+├── scripts/
+│   └── sync-vault.ts              # Sincronizador automático do vault Obsidian -> vault-deck.json
+└── src/
+    ├── App.tsx                    # Estúdio principal (5 abas, tema dual, HUD flutuante, atalhos)
+    ├── index.css                  # Tokens dos 2 temas e regras físicas @page / @media print A4
+    ├── components/
+    │   ├── CardFace.tsx           # Frente das cartas (Item, Condição, Ritual, Ala, Boato)
+    │   ├── CardBack.tsx           # Versos heráldicos e delegação para versos elementais
+    │   ├── RitualCardBack.tsx     # 5 SVGs autorais simétricos (Sangue/Morte/Conhecimento/Energia/Medo)
+    │   ├── RitualBackCustomizer.tsx # Faixa compacta expansível para upload de versos customizados
+    │   ├── PrintDeckSheets.tsx    # Imposição A4 (Sleeve, Gutter Fold, Duplex) + marcas duplo contraste
+    │   ├── CastleBaseBoardSheet.tsx # Prancha A4 dobrável da Base + 22 Arcanos Maiores
+    │   ├── PocketmodSheet.tsx     # Pocketmod 8 painéis A7 com rotação automática em @media print
+    │   ├── TentCardsSheet.tsx     # Cavaletes dobráveis 2×2 (PJs + Membrana/Contagem)
+    │   ├── CardEditorModal.tsx    # Editor ao vivo com grade de ícones, overflow e guias 3 mm
+    │   ├── MarkdownImportModal.tsx # Importador rápido de blocos ```card
+    │   ├── CardIcon.tsx           # Mapeamento dos 30 ícones Lucide
+    │   └── RichText.tsx           # Renderizador inline (**negrito**, *itálico*, `código`)
+    ├── data/
+    │   └── vault-deck.json        # Baralho, PJs e dados da base sincronizados do vault
+    ├── lib/
+    │   ├── __tests__/             # Suíte Vitest (cardParser, printLayout, vaultDeck)
+    │   ├── cardParser.ts          # Parser e serializador de blocos ```card
+    │   ├── palettes.ts            # Paletas dos 5 Elementos + Mundano e catálogo de ícones
+    │   └── printLayout.ts         # Geometria A4 em mm, paginação, Gutter Fold e espelhamento Duplex
+    └── types/
+        └── cards.ts               # Tipos TypeScript do domínio
+```
