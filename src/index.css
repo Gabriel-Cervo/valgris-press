@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --vp-bg: #efe9dc;
+  --vp-desk: #ddd5c4;
+  --vp-surface: #fbf8f1;
+  --vp-surface-strong: #ffffff;
+  --vp-surface-subtle: #f1eadc;
+  --vp-border: rgba(68, 56, 42, 0.18);
+  --vp-border-strong: rgba(68, 56, 42, 0.34);
+  --vp-text: #1c1915;
+  --vp-muted: #5d5347;
+  --vp-accent: #9b3123;
+  --vp-accent-hover: #7e2519;
+  --vp-accent-soft: rgba(155, 49, 35, 0.11);
+  --vp-gold: #a8792c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--vp-bg);
+  color: var(--vp-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-medieval {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-book {
+  font-family: 'Crimson Pro', 'EB Garamond', Georgia, serif;
+}
+
+/* ========================
+   A4 PHYSICAL PRINT SHEETS
+   ======================== */
+
+@page {
+  size: 210mm 297mm;
+  margin: 0;
+}
+
+.a4-sheet {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  background: #ffffff;
+  color: #1c1915;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media screen {
+  .a4-sheet {
+    box-shadow:
+      0 20px 50px rgba(32, 24, 15, 0.24),
+      0 2px 8px rgba(32, 24, 15, 0.14);
+    border-radius: 2px;
+  }
+
+  .a4-preview-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 16px 64px;
+  }
+
+  /* Pocketmod screen preview stays comfortable in landscape */
+  .pocketmod-sheet-screen {
+    width: 297mm;
+    height: 210mm;
+  }
+}
+
+/* Exact PocketMod 297x210 rotation onto 210x297 A4 portrait in print */
+.pocketmod-rotator {
+  width: 297mm;
+  height: 210mm;
+  position: relative;
+  background: #fdfaf2;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    width: 210mm;
+    height: auto;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    transform: none !important;
+    width: 210mm !important;
+  }
+
+  .a4-preview-wrapper {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+  }
+
+  .a4-scale-box {
+    width: 210mm !important;
+    height: 297mm !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .a4-scale-box:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .a4-sheet {
+    width: 210mm !important;
+    height: 297mm !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .pocketmod-sheet-screen {
+    width: 210mm !important;
+    height: 297mm !important;
+  }
+
+  .pocketmod-rotator {
+    transform: rotate(90deg) translateY(-210mm);
+    transform-origin: top left;
+  }
+}
+
+/* Subtle custom scrollbars for studio panels */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(68, 56, 42, 0.24);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(68, 56, 42, 0.4);
+}
