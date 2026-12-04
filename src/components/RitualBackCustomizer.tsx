@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, ImagePlus, RotateCcw } from 'lucide-react';
-import type { ElementType } from '../types/cards';
+import type {
+  CardBackVariant,
+  ElementBackVariants,
+  ElementType,
+  IllustratedElement,
+} from '../types/cards';
 import { ELEMENT_PALETTES } from '../lib/palettes';
-import { RitualCardBack } from './RitualCardBack';
+import { RitualCardBack, isIllustratedElement } from './RitualCardBack';
 
 const RITUAL_ELEMENTS: ElementType[] = [
   'sangue',
@@ -12,18 +17,34 @@ const RITUAL_ELEMENTS: ElementType[] = [
   'medo',
 ];
 
+const ILLUSTRATED_ELEMENTS: IllustratedElement[] = [
+  'sangue',
+  'morte',
+  'conhecimento',
+  'energia',
+];
+
 interface RitualBackCustomizerProps {
   customBacks: Partial<Record<ElementType, string>>;
+  variants: ElementBackVariants;
   onSetCustomBack: (el: ElementType, dataUrl: string | undefined) => void;
+  onSetVariant: (el: ElementType, variant: CardBackVariant) => void;
+  onSetAllVariants: (variant: CardBackVariant) => void;
 }
 
 export const RitualBackCustomizer: React.FC<RitualBackCustomizerProps> = ({
   customBacks,
+  variants,
   onSetCustomBack,
+  onSetVariant,
+  onSetAllVariants,
 }) => {
   const [expanded, setExpanded] = useState(false);
 
   const customCount = RITUAL_ELEMENTS.filter((el) => Boolean(customBacks[el])).length;
+
+  const allVariant1 = ILLUSTRATED_ELEMENTS.every((el) => (variants[el] ?? 1) === 1);
+  const allVariant2 = ILLUSTRATED_ELEMENTS.every((el) => (variants[el] ?? 1) === 2);
 
   const handleUpload = (el: ElementType, file: File | undefined) => {
     if (!file) return;
@@ -52,16 +73,27 @@ export const RitualBackCustomizer: React.FC<RitualBackCustomizerProps> = ({
             {RITUAL_ELEMENTS.map((el) => {
               const palette = ELEMENT_PALETTES[el];
               const hasCustom = Boolean(customBacks[el]);
+              const v = variants[el] ?? 1;
               return (
                 <div
                   key={el}
-                  title={`Verso de ${palette.label}${hasCustom ? ' (imagem personalizada)' : ' (SVG autoral)'}`}
+                  title={`Verso de ${palette.label}${
+                    hasCustom
+                      ? ' (imagem personalizada)'
+                      : isIllustratedElement(el)
+                        ? ` (Arte ${v})`
+                        : ' (gravura padrão)'
+                  }`}
                   className="relative w-[22px] h-[36px] rounded-[3px] overflow-hidden shadow-sm border"
                   style={{
                     borderColor: hasCustom ? 'var(--ui-accent)' : 'var(--ui-border-strong)',
                   }}
                 >
-                  <RitualCardBack elemento={el} customImageUrl={customBacks[el]} />
+                  <RitualCardBack
+                    elemento={el}
+                    variant={v}
+                    customImageUrl={customBacks[el]}
+                  />
                 </div>
               );
             })}
@@ -75,23 +107,61 @@ export const RitualBackCustomizer: React.FC<RitualBackCustomizerProps> = ({
               style={{ color: 'var(--ui-muted)' }}
             >
               Sangue · Morte · Conhecimento · Energia · Medo
+              {!allVariant1 && !allVariant2 ? ' · Misto' : ''}
               {customCount > 0 ? ` · ${customCount} custom` : ''}
             </p>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setExpanded((v) => !v)}
-          className="ui-btn-secondary shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold whitespace-nowrap"
-        >
-          <ImagePlus size={13} style={{ color: 'var(--ui-accent)' }} />
-          <span>Personalizar versos</span>
-          {expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          {/* Quick Global Variant Toggle: Arte 1 / Arte 2 */}
+          <div
+            role="group"
+            aria-label="Variante global dos versos elementais"
+            className="inline-flex rounded-lg p-0.5 border"
+            style={{
+              background: 'var(--ui-segment-bg)',
+              borderColor: 'var(--ui-border)',
+            }}
+          >
+            {([1, 2] as CardBackVariant[]).map((v) => {
+              const active = v === 1 ? allVariant1 : allVariant2;
+              return (
+                <button
+                  key={v}
+                  type="button"
+                  title={
+                    v === 1
+                      ? 'Arte 1 — Faixas & Olhos, Placas & Chamas, Lodo & Espiral, Costelas & Presas'
+                      : 'Arte 2 — Brasões & Sigilos Elementais'
+                  }
+                  onClick={() => onSetAllVariants(v)}
+                  className="px-2 py-1 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap"
+                  style={{
+                    background: active ? 'var(--ui-segment-active)' : 'transparent',
+                    color: active ? 'var(--ui-segment-active-text)' : 'var(--ui-muted)',
+                    boxShadow: active ? '0 1px 2px rgba(0,0,0,0.12)' : 'none',
+                  }}
+                >
+                  Arte {v}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            className="ui-btn-secondary shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold whitespace-nowrap"
+          >
+            <ImagePlus size={13} style={{ color: 'var(--ui-accent)' }} />
+            <span>Personalizar versos</span>
+            {expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+          </button>
+        </div>
       </div>
 
-      {/* Expandable 5-element upload drawer */}
+      {/* Expandable 5-element variant + upload drawer */}
       {expanded && (
         <div
           className="px-3.5 pb-3.5 pt-2.5 border-t grid grid-cols-2 sm:grid-cols-5 gap-2.5 animate-ui-up"
@@ -100,6 +170,9 @@ export const RitualBackCustomizer: React.FC<RitualBackCustomizerProps> = ({
           {RITUAL_ELEMENTS.map((el) => {
             const palette = ELEMENT_PALETTES[el];
             const hasCustom = Boolean(customBacks[el]);
+            const v = variants[el] ?? 1;
+            const supportsVariants = isIllustratedElement(el);
+
             return (
               <div
                 key={el}
@@ -109,10 +182,60 @@ export const RitualBackCustomizer: React.FC<RitualBackCustomizerProps> = ({
                   borderColor: 'var(--ui-border)',
                 }}
               >
-                <div className="w-[52px] h-[88px] rounded overflow-hidden shadow-md border border-black/25">
-                  <RitualCardBack elemento={el} customImageUrl={customBacks[el]} />
+                <div className="w-[54px] h-[92px] rounded overflow-hidden shadow-md border border-black/20">
+                  <RitualCardBack
+                    elemento={el}
+                    variant={v}
+                    customImageUrl={customBacks[el]}
+                  />
                 </div>
                 <div className="text-[12px] font-medieval font-bold">{palette.label}</div>
+
+                {/* Per-element Arte 1 / Arte 2 selector */}
+                {supportsVariants ? (
+                  <div
+                    className={`inline-flex rounded-md p-0.5 border ${
+                      hasCustom ? 'opacity-45' : ''
+                    }`}
+                    title={
+                      hasCustom
+                        ? 'Remova a imagem personalizada para usar Arte 1 ou Arte 2'
+                        : `Escolher variante de ${palette.label}`
+                    }
+                    style={{
+                      background: 'var(--ui-segment-bg)',
+                      borderColor: 'var(--ui-border)',
+                    }}
+                  >
+                    {([1, 2] as CardBackVariant[]).map((opt) => {
+                      const active = !hasCustom && v === opt;
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          onClick={() => onSetVariant(el, opt)}
+                          className="px-1.5 py-0.5 rounded text-[10px] font-semibold transition-colors"
+                          style={{
+                            background: active ? 'var(--ui-segment-active)' : 'transparent',
+                            color: active
+                              ? 'var(--ui-segment-active-text)'
+                              : 'var(--ui-muted)',
+                          }}
+                        >
+                          Arte {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div
+                    className="text-[10px] py-0.5 font-medium"
+                    style={{ color: 'var(--ui-muted)' }}
+                  >
+                    Gravura padrão
+                  </div>
+                )}
+
                 <div className="flex items-center gap-1">
                   <label className="cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10.5px] font-semibold ui-btn-secondary">
                     <ImagePlus size={11} />
@@ -127,7 +250,7 @@ export const RitualBackCustomizer: React.FC<RitualBackCustomizerProps> = ({
                   {hasCustom && (
                     <button
                       type="button"
-                      title="Restaurar SVG padrão"
+                      title="Restaurar arte padrão"
                       onClick={() => onSetCustomBack(el, undefined)}
                       className="p-1 rounded border"
                       style={{

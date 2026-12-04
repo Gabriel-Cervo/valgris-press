@@ -1,19 +1,39 @@
 import React from 'react';
-import type { CardData, ElementType } from '../types/cards';
+import type {
+  CardData,
+  ElementBackVariants,
+  ElementType,
+} from '../types/cards';
 import { ELEMENT_PALETTES } from '../lib/palettes';
-import { RitualCardBack } from './RitualCardBack';
+import { RitualCardBack, isIllustratedElement } from './RitualCardBack';
 
 interface CardBackProps {
   card: CardData;
   customRitualBacks?: Partial<Record<ElementType, string>>;
+  ritualBackVariants?: ElementBackVariants;
 }
 
-export const CardBack: React.FC<CardBackProps> = ({ card, customRitualBacks }) => {
-  // Ritual cards ALWAYS use the rich elemental artwork (or custom uploaded back per element)
+/**
+ * Returns true when this card's back renders a light tinted-parchment plate
+ * (used by PrintDeckSheets to match bleed edge color seamlessly).
+ */
+export function usesParchmentPlateBack(card: CardData): boolean {
+  if (card.tipo === 'ritual' || card.tipo === 'ala') return true;
+  if (card.tipo === 'boato') return false;
+  return isIllustratedElement(card.elemento);
+}
+
+export const CardBack: React.FC<CardBackProps> = ({
+  card,
+  customRitualBacks,
+  ritualBackVariants,
+}) => {
+  // Ritual cards ALWAYS use the elemental artwork (or custom uploaded back per element)
   if (card.tipo === 'ritual') {
     return (
       <RitualCardBack
         elemento={card.elemento}
+        variant={ritualBackVariants?.[card.elemento] ?? 1}
         customImageUrl={customRitualBacks?.[card.elemento]}
       />
     );
@@ -56,15 +76,29 @@ export const CardBack: React.FC<CardBackProps> = ({ card, customRitualBacks }) =
   }
 
   if (card.tipo === 'ala') {
+    const alaElement = card.elemento === 'conhecimento' ? 'conhecimento' : 'mundano';
     return (
       <RitualCardBack
-        elemento={card.elemento === 'conhecimento' ? 'conhecimento' : 'mundano'}
+        elemento={alaElement}
+        variant={ritualBackVariants?.[alaElement] ?? 1}
         label="Castelo de Valgris"
       />
     );
   }
 
-  // Items & Conditions: refined medieval heraldic back in element palette (bleed-safe dark ground)
+  // Paranormal elemental Items & Conditions (Sangue, Morte, Conhecimento, Energia)
+  // inherit the real illustrated elemental plate back
+  if (card.elemento !== 'mundano' && card.elemento !== 'medo') {
+    return (
+      <RitualCardBack
+        elemento={card.elemento}
+        variant={ritualBackVariants?.[card.elemento] ?? 1}
+        customImageUrl={customRitualBacks?.[card.elemento]}
+      />
+    );
+  }
+
+  // Mundano & Medo Items/Conditions: classic medieval Valgris heraldic back
   return (
     <div
       className="w-full h-full relative flex flex-col items-center justify-center overflow-hidden select-none"

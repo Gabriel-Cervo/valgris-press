@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
 import { AlertTriangle, FlipHorizontal2, Pencil } from 'lucide-react';
-import type { CardData, CardSize, ElementType, PrintSettings } from '../types/cards';
+import type {
+  CardData,
+  CardSize,
+  ElementBackVariants,
+  ElementType,
+  PrintSettings,
+} from '../types/cards';
 import {
   A4_HEIGHT_MM,
   A4_WIDTH_MM,
@@ -11,7 +17,7 @@ import {
 } from '../lib/printLayout';
 import { ELEMENT_PALETTES } from '../lib/palettes';
 import { CardFace } from './CardFace';
-import { CardBack } from './CardBack';
+import { CardBack, usesParchmentPlateBack } from './CardBack';
 
 interface PrintDeckSheetsProps {
   cards: CardData[];
@@ -20,6 +26,7 @@ interface PrintDeckSheetsProps {
   previewZoom: number;
   previewSide?: 'front' | 'back';
   customRitualBacks?: Partial<Record<ElementType, string>>;
+  ritualBackVariants?: ElementBackVariants;
   onEditCard?: (card: CardData) => void;
 }
 
@@ -147,6 +154,7 @@ const CardSlotBox: React.FC<{
   size: CardSize;
   bleed: boolean;
   customRitualBacks?: Partial<Record<ElementType, string>>;
+  ritualBackVariants?: ElementBackVariants;
   bleedEdges?: { top: number; right: number; bottom: number; left: number };
   onEditCard?: (card: CardData) => void;
   allowIndividualFlip?: boolean;
@@ -158,6 +166,7 @@ const CardSlotBox: React.FC<{
   size,
   bleed,
   customRitualBacks,
+  ritualBackVariants,
   bleedEdges,
   onEditCard,
   allowIndividualFlip,
@@ -183,7 +192,9 @@ const CardSlotBox: React.FC<{
     effectiveSide === 'back'
       ? card.tipo === 'boato'
         ? '#141518'
-        : palette.backBg
+        : usesParchmentPlateBack(card)
+          ? palette.backPlateEdge
+          : palette.backBg
       : palette.paperBg;
 
   return (
@@ -217,7 +228,11 @@ const CardSlotBox: React.FC<{
         {effectiveSide === 'front' ? (
           <CardFace card={card} displaySize={size} />
         ) : (
-          <CardBack card={card} customRitualBacks={customRitualBacks} />
+          <CardBack
+            card={card}
+            customRitualBacks={customRitualBacks}
+            ritualBackVariants={ritualBackVariants}
+          />
         )}
 
         {/* Screen-only subtle hover overlay with quick actions */}
@@ -262,6 +277,7 @@ export const PrintDeckSheets: React.FC<PrintDeckSheetsProps> = ({
   previewZoom,
   previewSide = 'front',
   customRitualBacks,
+  ritualBackVariants,
   onEditCard,
 }) => {
   const [flippedSlots, setFlippedSlots] = useState<Record<string, boolean>>({});
@@ -421,6 +437,7 @@ export const PrintDeckSheets: React.FC<PrintDeckSheetsProps> = ({
                           right: 0,
                         }}
                         customRitualBacks={customRitualBacks}
+                        ritualBackVariants={ritualBackVariants}
                         onEditCard={onEditCard}
                       />
                       <CardSlotBox
@@ -435,6 +452,7 @@ export const PrintDeckSheets: React.FC<PrintDeckSheetsProps> = ({
                           right: bleedPad,
                         }}
                         customRitualBacks={customRitualBacks}
+                        ritualBackVariants={ritualBackVariants}
                         onEditCard={onEditCard}
                       />
                       {/* Central dashed fold crease */}
@@ -478,6 +496,7 @@ export const PrintDeckSheets: React.FC<PrintDeckSheetsProps> = ({
                             size={size}
                             bleed={settings.bleed}
                             customRitualBacks={customRitualBacks}
+                            ritualBackVariants={ritualBackVariants}
                             onEditCard={onEditCard}
                             allowIndividualFlip={settings.mode === 'sleeve'}
                             isFlipped={Boolean(flippedSlots[slotKey])}

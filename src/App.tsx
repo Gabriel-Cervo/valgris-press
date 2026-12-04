@@ -34,10 +34,12 @@ import {
 } from 'lucide-react';
 import vaultDeckRaw from './data/vault-deck.json';
 import type {
+  CardBackVariant,
   CardData,
   CardSize,
   CardType,
   ConditionCategory,
+  ElementBackVariants,
   ElementType,
   PrintMode,
   PrintSettings,
@@ -58,6 +60,7 @@ import { RitualBackCustomizer } from './components/RitualBackCustomizer';
 const VAULT_DECK = vaultDeckRaw as VaultDeckData;
 const STORAGE_KEY_CARDS = 'valgris-press.cards.v1';
 const STORAGE_KEY_BACKS = 'valgris-press.ritual-backs.v1';
+const STORAGE_KEY_BACK_VARIANTS = 'valgris-press.ritual-back-variants.v1';
 const STORAGE_KEY_THEME = 'valgris-press.theme.v1';
 
 type CastleViewMode = 'alas' | 'prancha' | 'ambos';
@@ -86,6 +89,16 @@ function loadInitialCards(): CardData[] {
 function loadInitialBacks(): Partial<Record<ElementType, string>> {
   try {
     const raw = localStorage.getItem(STORAGE_KEY_BACKS);
+    if (raw) return JSON.parse(raw);
+  } catch {
+    // ignore
+  }
+  return {};
+}
+
+function loadInitialBackVariants(): ElementBackVariants {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_BACK_VARIANTS);
     if (raw) return JSON.parse(raw);
   } catch {
     // ignore
@@ -174,6 +187,8 @@ export default function App() {
   const [deletedUndo, setDeletedUndo] = useState<DeletedCardSnapshot | null>(null);
   const [customRitualBacks, setCustomRitualBacks] =
     useState<Partial<Record<ElementType, string>>>(loadInitialBacks);
+  const [ritualBackVariants, setRitualBackVariants] =
+    useState<ElementBackVariants>(loadInitialBackVariants);
 
   const jsonInputRef = useRef<HTMLInputElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -205,6 +220,17 @@ export default function App() {
       // ignore quota
     }
   }, [customRitualBacks]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY_BACK_VARIANTS,
+        JSON.stringify(ritualBackVariants)
+      );
+    } catch {
+      // ignore quota
+    }
+  }, [ritualBackVariants]);
 
   // Ensure Sleeve mode never accidentally prints backs if user was inspecting backs
   useEffect(() => {
@@ -668,6 +694,19 @@ export default function App() {
       if (dataUrl) next[el] = dataUrl;
       else delete next[el];
       return next;
+    });
+  };
+
+  const handleSetBackVariant = (el: ElementType, variant: CardBackVariant) => {
+    setRitualBackVariants((prev) => ({ ...prev, [el]: variant }));
+  };
+
+  const handleSetAllBackVariants = (variant: CardBackVariant) => {
+    setRitualBackVariants({
+      sangue: variant,
+      morte: variant,
+      conhecimento: variant,
+      energia: variant,
     });
   };
 
@@ -1664,7 +1703,10 @@ export default function App() {
             <div className="max-w-[794px] mx-auto px-5 pt-4">
               <RitualBackCustomizer
                 customBacks={customRitualBacks}
+                variants={ritualBackVariants}
                 onSetCustomBack={handleSetCustomBack}
+                onSetVariant={handleSetBackVariant}
+                onSetAllVariants={handleSetAllBackVariants}
               />
             </div>
           )}
@@ -1680,6 +1722,7 @@ export default function App() {
               previewZoom={previewZoom}
               previewSide={previewSide}
               customRitualBacks={customRitualBacks}
+              ritualBackVariants={ritualBackVariants}
               onEditCard={(c) => setEditingCard(c)}
             />
           )}
@@ -1695,6 +1738,7 @@ export default function App() {
                   previewZoom={previewZoom}
                   previewSide={previewSide}
                   customRitualBacks={customRitualBacks}
+                  ritualBackVariants={ritualBackVariants}
                   onEditCard={(c) => setEditingCard(c)}
                 />
               )}
@@ -1909,6 +1953,7 @@ export default function App() {
           defaultType={activeCardType ?? 'item'}
           defaultSize={activeDeckSize}
           customRitualBacks={customRitualBacks}
+          ritualBackVariants={ritualBackVariants}
           onSave={handleSaveCard}
           onClose={() => setEditingCard(undefined)}
         />

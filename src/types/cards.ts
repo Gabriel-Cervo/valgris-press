@@ -8,6 +8,12 @@ export type ElementType =
   | 'energia'
   | 'medo';
 
+export type IllustratedElement = 'sangue' | 'morte' | 'conhecimento' | 'energia';
+
+export type CardBackVariant = 1 | 2;
+
+export type ElementBackVariants = Partial<Record<ElementType, CardBackVariant>>;
+
 export type CardSize = 'poker' | 'tarot' | 'mini';
 
 export type PrintMode = 'sleeve' | 'gutter' | 'duplex';

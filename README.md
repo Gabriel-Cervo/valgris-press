@@ -13,10 +13,10 @@ A folha A4 permanece sempre em papel algodão luminoso fiel à impressão sobre 
 
 ![Estúdio em Dark Mode — Baralho de Itens Poker 3×3](./docs/screenshots/studio-dark-itens.png)
 
-### Light Mode (*Papel Alabastro*) — Rituais em Gutter Fold com Versos SVG Elementais
-Alternador Claro/Escuro no canto superior direito entre **Estúdio Obsidiana** e **Papel Alabastro**. No modo **Gutter Fold (Sanfona)**, cada ritual sai pareado lado a lado com seu verso SVG autoral simétrico por elemento (*Sangue, Morte, Conhecimento, Energia e Medo*), com faixa compacta no topo para personalizar qualquer elemento com PNG/JPG próprio.
+### Light Mode (*Papel Alabastro*) — Rituais em Gutter Fold com Versos Elementais Ilustrados
+Alternador Claro/Escuro no canto superior direito entre **Estúdio Obsidiana** e **Papel Alabastro**. No modo **Gutter Fold (Sanfona)**, cada ritual sai pareado lado a lado com seu verso ilustrado em papel-pergaminho tintado por elemento (*Sangue, Morte, Conhecimento, Energia* — com alternador global e individual entre **Arte 1** e **Arte 2** — e gravura dedicada de *Medo*), além de upload opcional de PNG/JPG próprio por elemento.
 
-![Light Mode — Rituais em Gutter Fold com Versos SVG Elementais](./docs/screenshots/studio-light-rituais-gutter.png)
+![Light Mode — Rituais em Gutter Fold com Versos Elementais Ilustrados](./docs/screenshots/studio-light-rituais-gutter.png)
 
 ### Castelo de Valgris — Prancha A4 Dobrável da Base + Biblioteca Infinita
 Em modo foco (sidebar recolhida), a Prancha A4 dobrável ao meio reúne a **Trilha de Nível de Atenção (`0–6`)**, Tesouro em Moedas de Prata, Dado de Suprimento, tabela `1d8` de complicações no castelo e a cola completa dos **22 Arcanos Maiores** da Biblioteca Infinita.
@@ -45,7 +45,7 @@ Editor visual com prévia em tamanho físico real (`Poker`, `Tarot` ou `Mini Eur
 - **5 módulos completos em um único estúdio A4:**
   1. **Itens & Consumíveis:** cartas **Poker 3×3 (`63 × 88 mm`, 9/A4)** com bolinhas de cargas (`○ ○ ○`) ou selo `USO ÚNICO` e suporte a Markdown rico (`**negrito**`, `*itálico*`, `` `código` ``) inclusive no campo de custo.
   2. **Condições, Lesões & Traumas:** alternável entre **Poker 3×3** e **Mini Euro 4×4 (`45 × 68 mm`, 16/A4)**, com filtros dinâmicos por categoria (*Essenciais*, *Lesões 0 PV*, *Traumas 0 PD*).
-  3. **Rituais:** cartas **Tarot 2×2 (`70 × 120 mm`, 4/A4)** ou **Poker 3×3**, com barra de custo/DT/alcance/execução/duração, lembrete de *Pagar com a Vida* e **5 versos SVG autorais simétricos** (*Sangue*, *Morte*, *Conhecimento*, *Energia* e *Medo*) + upload opcional de PNG/JPG customizado por elemento.
+  3. **Rituais:** cartas **Tarot 2×2 (`70 × 120 mm`, 4/A4)** ou **Poker 3×3**, com barra de custo/DT/alcance/execução/duração, lembrete de *Pagar com a Vida* e **versos elementais ilustrados** (*Sangue*, *Morte*, *Conhecimento* e *Energia* em 2 variantes selecionáveis — **Arte 1** e **Arte 2** — além de gravura própria para *Medo*) + upload opcional de PNG/JPG customizado por elemento. Itens e condições paranormais herdam automaticamente a arte do seu elemento no verso.
   4. **Castelo de Valgris:** baralho **Tarot 2×2** das alas do castelo (benefício permanente, vantagem de preparação, linha de morador residente e relógio de treino) + **Prancha A4 Dobrável da Base & Biblioteca Infinita**.
   5. **Mesa & Bolso:** **Pocketmod OP2 Beta 1.2** (8 painéis A7 em 1 A4), **Mini-Cards de Boatos Secretos (4×4)** e **Tent Cards (Cavaletes 2×2)** sincronizados com as fichas dos PJs.
 - **3 modos profissionais de impressão A4:**
@@ -161,7 +161,9 @@ Ao clicar em **Imprimir / PDF** (ou `Cmd/Ctrl + P`), configure o diálogo do nav
 ```text
 valgris-press/
 ├── docs/screenshots/              # Prints usados neste README (1440×900)
+├── public/assets/card-backs/      # 8 artes elementais transparentes (Arte 1 e Arte 2)
 ├── scripts/
+│   ├── extract-card-backs.py      # Extração e tratamento das artes conceituais para PNG transparente
 │   └── sync-vault.ts              # Sincronizador automático do vault Obsidian -> vault-deck.json
 └── src/
     ├── App.tsx                    # Estúdio principal (5 abas, tema dual, HUD flutuante, atalhos)
@@ -169,8 +171,8 @@ valgris-press/
     ├── components/
     │   ├── CardFace.tsx           # Frente das cartas (Item, Condição, Ritual, Ala, Boato)
     │   ├── CardBack.tsx           # Versos heráldicos e delegação para versos elementais
-    │   ├── RitualCardBack.tsx     # 5 SVGs autorais simétricos (Sangue/Morte/Conhecimento/Energia/Medo)
-    │   ├── RitualBackCustomizer.tsx # Faixa compacta expansível para upload de versos customizados
+    │   ├── RitualCardBack.tsx     # Versos elementais ilustrados (Arte 1/2) + gravuras de Medo/Mundano
+    │   ├── RitualBackCustomizer.tsx # Faixa compacta com alternador Arte 1/Arte 2 e upload customizado
     │   ├── PrintDeckSheets.tsx    # Imposição A4 (Sleeve, Gutter Fold, Duplex) + marcas duplo contraste
     │   ├── CastleBaseBoardSheet.tsx # Prancha A4 dobrável da Base + 22 Arcanos Maiores
     │   ├── PocketmodSheet.tsx     # Pocketmod 8 painéis A7 com rotação automática em @media print
@@ -189,3 +191,10 @@ valgris-press/
     └── types/
         └── cards.ts               # Tipos TypeScript do domínio
 ```
+
+---
+
+## Créditos
+
+- **Arte conceitual dos versos elementais** (*Sangue*, *Morte*, *Conhecimento* e *Energia* — variantes Arte 1 e Arte 2): **`@Hikaru_Artt_`** & **`@mandev0401`**.
+- **Sistema base:** **Ordem Paranormal 2 (Playtest Beta 1.2)** + regras homebrew da campanha *França Medieval*.

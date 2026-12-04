@@ -28,6 +28,14 @@ export interface ElementPalette {
   backLine: string;
   /** Secondary highlight on card back */
   backHighlight: string;
+  /** Tinted parchment center ground for illustrated grimoire card backs */
+  backPlateBg: string;
+  /** Soft aged tinted edge for illustrated card backs (bleed-safe) */
+  backPlateEdge: string;
+  /** Editorial frame hairline color on illustrated card backs */
+  backPlateFrame: string;
+  /** Deep caption & ornament ink color on illustrated card backs */
+  backPlateInk: string;
 }
 
 export const ELEMENT_PALETTES: Record<ElementType, ElementPalette> = {
@@ -47,6 +55,10 @@ export const ELEMENT_PALETTES: Record<ElementType, ElementPalette> = {
     backGlow: '#25272E',
     backLine: '#C9A263',
     backHighlight: '#EFE0C0',
+    backPlateBg: '#F6F1E6',
+    backPlateEdge: '#E4D8C1',
+    backPlateFrame: '#8A6329',
+    backPlateInk: '#2B2116',
   },
   sangue: {
     id: 'sangue',
@@ -64,6 +76,10 @@ export const ELEMENT_PALETTES: Record<ElementType, ElementPalette> = {
     backGlow: '#470C12',
     backLine: '#D94A4E',
     backHighlight: '#F6B8B4',
+    backPlateBg: '#F9ECEB',
+    backPlateEdge: '#EBD1CF',
+    backPlateFrame: '#8E1A22',
+    backPlateInk: '#580C13',
   },
   morte: {
     id: 'morte',
@@ -81,6 +97,10 @@ export const ELEMENT_PALETTES: Record<ElementType, ElementPalette> = {
     backGlow: '#222220',
     backLine: '#A6A298',
     backHighlight: '#E5E2D8',
+    backPlateBg: '#F1EFE9',
+    backPlateEdge: '#DCD8CD',
+    backPlateFrame: '#36342F',
+    backPlateInk: '#171614',
   },
   conhecimento: {
     id: 'conhecimento',
@@ -98,6 +118,10 @@ export const ELEMENT_PALETTES: Record<ElementType, ElementPalette> = {
     backGlow: '#33250B',
     backLine: '#DEB048',
     backHighlight: '#FBE5A4',
+    backPlateBg: '#FAF3E1',
+    backPlateEdge: '#EAD9B3',
+    backPlateFrame: '#9A6914',
+    backPlateInk: '#472E06',
   },
   energia: {
     id: 'energia',
@@ -115,6 +139,10 @@ export const ELEMENT_PALETTES: Record<ElementType, ElementPalette> = {
     backGlow: '#2A1554',
     backLine: '#B380F7',
     backHighlight: '#6CE2F5',
+    backPlateBg: '#F3EEFA',
+    backPlateEdge: '#DDD4F0',
+    backPlateFrame: '#5A31A6',
+    backPlateInk: '#261154',
   },
   medo: {
     id: 'medo',
@@ -132,6 +160,10 @@ export const ELEMENT_PALETTES: Record<ElementType, ElementPalette> = {
     backGlow: '#182B3A',
     backLine: '#93B5C9',
     backHighlight: '#E6F3FA',
+    backPlateBg: '#EDF4F8',
+    backPlateEdge: '#D2E0EA',
+    backPlateFrame: '#2A495E',
+    backPlateInk: '#11222E',
   },
 };
 

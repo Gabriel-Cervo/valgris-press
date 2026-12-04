@@ -5,6 +5,7 @@ import type {
   CardSize,
   CardType,
   ConditionCategory,
+  ElementBackVariants,
   ElementType,
 } from '../types/cards';
 import {
@@ -55,6 +56,7 @@ interface CardEditorModalProps {
   defaultType: CardType;
   defaultSize: CardSize;
   customRitualBacks?: Partial<Record<ElementType, string>>;
+  ritualBackVariants?: ElementBackVariants;
   onSave: (card: CardData) => void;
   onClose: () => void;
 }
@@ -64,6 +66,7 @@ export const CardEditorModal: React.FC<CardEditorModalProps> = ({
   defaultType,
   defaultSize,
   customRitualBacks,
+  ritualBackVariants,
   onSave,
   onClose,
 }) => {
@@ -694,7 +697,11 @@ export const CardEditorModal: React.FC<CardEditorModalProps> = ({
               }}
             >
               {showBack ? (
-                <CardBack card={previewCard} customRitualBacks={customRitualBacks} />
+                <CardBack
+                  card={previewCard}
+                  customRitualBacks={customRitualBacks}
+                  ritualBackVariants={ritualBackVariants}
+                />
               ) : (
                 <CardFace card={previewCard} displaySize={tamanho} />
               )}
