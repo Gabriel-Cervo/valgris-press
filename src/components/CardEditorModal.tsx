@@ -261,6 +261,7 @@ export const CardEditorModal: React.FC<CardEditorModalProps> = ({
             <button
               type="button"
               onClick={handleCopyMarkdown}
+              title="Copiar bloco ```card para Obsidian"
               className="ui-btn-secondary flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold"
             >
               {copied ? (
@@ -268,7 +269,7 @@ export const CardEditorModal: React.FC<CardEditorModalProps> = ({
               ) : (
                 <Copy size={14} />
               )}
-              <span>{copied ? 'Bloco ```card copiado!' : 'Copiar ```card'}</span>
+              <span>{copied ? 'Card copiado!' : 'Copiar card'}</span>
             </button>
             <button
               type="button"

@@ -1184,10 +1184,11 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setShowMarkdownImport(true)}
+                    title="Colar bloco ```card do Obsidian"
                     className="ui-btn-secondary flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold"
                   >
                     <FileCode2 size={14} style={{ color: 'var(--ui-muted)' }} />
-                    <span>Colar ```card</span>
+                    <span>Colar card</span>
                   </button>
                 </div>
 

@@ -96,7 +96,7 @@ npm run build  # valida TypeScript (tsc --noEmit) e gera o bundle de produção 
 
 ## Integração com Obsidian (formato ```` ```card ````)
 
-Qualquer nota do seu vault Obsidian pode declarar cartas imprimíveis usando blocos cercados ```` ```card ````. Você também pode colar blocos direto no app pelo botão **Colar ```` ```card ````** ou gerar blocos prontos no editor clicando em **Copiar ```` ```card ````**.
+Qualquer nota do seu vault Obsidian pode declarar cartas imprimíveis usando blocos cercados ```` ```card ````. Você também pode colar blocos direto no app pelo botão **Colar card** ou gerar blocos prontos no editor clicando em **Copiar card**.
 
 ### Exemplo copiável
 
