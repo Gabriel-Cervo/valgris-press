@@ -17,6 +17,13 @@ interface TentCardsSheetProps {
 const TENT_W_MM = 96;
 const TENT_H_MM = 136;
 
+const CornerMicroTick: React.FC = () => (
+  <svg width="8" height="8" viewBox="0 0 10 10" fill="none" className="pointer-events-none block">
+    <path d="M1 9V1H9" stroke="#8C8478" strokeWidth="1.1" strokeOpacity="0.85" />
+    <polygon points="3.6,2.4 4.8,3.6 3.6,4.8 2.4,3.6" fill="#9A6728" fillOpacity="0.75" />
+  </svg>
+);
+
 const PJTentCard: React.FC<{ character: CharacterTentData }> = ({ character }) => {
   const displayName = character.apelido
     ? `${character.apelido} (${character.nome})`
@@ -28,8 +35,9 @@ const PJTentCard: React.FC<{ character: CharacterTentData }> = ({ character }) =
       style={{
         width: `${TENT_W_MM}mm`,
         height: `${TENT_H_MM}mm`,
-        backgroundColor: '#f8f3e7',
-        border: '0.25mm solid rgba(93, 83, 71, 0.35)',
+        backgroundColor: '#FAF8F4',
+        border: '0.25mm solid rgba(140, 132, 120, 0.35)',
+        color: '#1A1B1E',
       }}
     >
       {/* TOP HALF (ROTATED 180°) = LADO DO MESTRE */}
@@ -37,92 +45,108 @@ const PJTentCard: React.FC<{ character: CharacterTentData }> = ({ character }) =
         className="relative flex flex-col justify-between overflow-hidden"
         style={{
           height: `${TENT_H_MM / 2}mm`,
-          padding: '3.4mm 4.2mm',
+          padding: '3.6mm 4.4mm',
           transform: 'rotate(180deg)',
-          backgroundColor: '#f3ecdc',
+          backgroundColor: '#F3F1EC',
         }}
       >
         <div
           className="absolute pointer-events-none"
           style={{
             inset: '2mm',
-            border: '0.7px solid rgba(125, 104, 79, 0.45)',
-            borderRadius: '1.2mm',
+            border: '0.6px solid rgba(140, 132, 120, 0.42)',
+            borderRadius: '0.8mm',
           }}
         />
 
         {/* DM Header */}
-        <div className="relative z-10 flex items-center justify-between gap-1.5 border-b border-[#7d684f]/40 pb-1">
+        <div
+          className="relative z-10 flex items-center justify-between gap-2 pb-1.5"
+          style={{ borderBottom: '0.6px solid rgba(140, 132, 120, 0.38)' }}
+        >
           <div className="min-w-0">
-            <div className="font-medieval font-bold text-[10.8px] text-[#2c2219] truncate">
+            <div className="font-medieval font-bold text-[12.5px] leading-[1.1] text-[#16171A] truncate">
               {displayName}
             </div>
-            <div className="text-[7.4px] text-[#4b4135] truncate">
+            <div className="font-sans text-[7.2px] text-[#52504A] truncate mt-0.5">
               {character.perfil} · {character.vocacao} · Nv. {character.nivel}
               {character.jogador ? ` · ${character.jogador}` : ''}
             </div>
           </div>
-          <div className="flex items-center gap-1 shrink-0">
-            <span className="px-1.5 py-0.5 rounded bg-[#8f2428] text-white font-bold text-[7.8px]">
+          <div className="flex items-center gap-1 shrink-0 font-sans tabular-nums">
+            <span className="px-1.5 py-0.5 rounded-[2px] bg-[#6B151B] text-[#FDF7F6] font-bold text-[7.4px]">
               PV {character.pv}
             </span>
-            <span className="px-1.5 py-0.5 rounded bg-[#4d350b] text-[#fcf5de] font-bold text-[7.8px]">
+            <span className="px-1.5 py-0.5 rounded-[2px] bg-[#231C10] text-[#F9E6B3] font-bold text-[7.4px]">
               PD {character.pd}
             </span>
-            <span className="px-1.5 py-0.5 rounded bg-[#3c3127] text-[#f7f1e3] font-bold text-[7.8px]">
+            <span className="px-1.5 py-0.5 rounded-[2px] bg-[#2B2D35] text-[#F2F2F3] font-bold text-[7.4px]">
               PA {character.pa}
             </span>
           </div>
         </div>
 
-        {/* Attributes + Key stats */}
-        <div className="relative z-10 grid grid-cols-3 gap-1.5 my-1 text-center">
-          <div className="rounded bg-white/85 border border-[#7d684f]/35 py-0.5">
-            <div className="font-sans text-[7px] uppercase text-[#585046] font-semibold leading-tight">
+        {/* Unified divide-x strip for Físico / Mente / Emoção */}
+        <div
+          className="relative z-10 grid grid-cols-3 divide-x my-1.5 text-center bg-[#FFFFFF]"
+          style={{
+            borderTop: '0.6px solid rgba(140, 132, 120, 0.4)',
+            borderBottom: '0.6px solid rgba(140, 132, 120, 0.4)',
+            borderColor: 'rgba(140, 132, 120, 0.4)',
+          }}
+        >
+          <div className="py-1" style={{ borderColor: 'rgba(140, 132, 120, 0.32)' }}>
+            <div className="font-sans text-[6.5px] uppercase tracking-[0.12em] text-[#64615A] font-semibold leading-tight">
               Físico
             </div>
-            <div className="font-medieval font-bold text-[10px] text-[#2c2219] leading-tight">
+            <div className="font-medieval font-bold text-[11.5px] text-[#16171A] leading-tight mt-0.5 tabular-nums">
               {character.atributos.fisico}
             </div>
           </div>
-          <div className="rounded bg-white/85 border border-[#7d684f]/35 py-0.5">
-            <div className="font-sans text-[7px] uppercase text-[#585046] font-semibold leading-tight">
+          <div className="py-1" style={{ borderColor: 'rgba(140, 132, 120, 0.32)' }}>
+            <div className="font-sans text-[6.5px] uppercase tracking-[0.12em] text-[#64615A] font-semibold leading-tight">
               Mente
             </div>
-            <div className="font-medieval font-bold text-[10px] text-[#2c2219] leading-tight">
+            <div className="font-medieval font-bold text-[11.5px] text-[#16171A] leading-tight mt-0.5 tabular-nums">
               {character.atributos.mente}
             </div>
           </div>
-          <div className="rounded bg-white/85 border border-[#7d684f]/35 py-0.5">
-            <div className="font-sans text-[7px] uppercase text-[#585046] font-semibold leading-tight">
+          <div className="py-1" style={{ borderColor: 'rgba(140, 132, 120, 0.32)' }}>
+            <div className="font-sans text-[6.5px] uppercase tracking-[0.12em] text-[#64615A] font-semibold leading-tight">
               Emoção
             </div>
-            <div className="font-medieval font-bold text-[10px] text-[#2c2219] leading-tight">
+            <div className="font-medieval font-bold text-[11.5px] text-[#16171A] leading-tight mt-0.5 tabular-nums">
               {character.atributos.emocao}
             </div>
           </div>
         </div>
 
         {/* Perícias & Ataque & Habilidades */}
-        <div className="relative z-10 text-[7.5px] leading-[1.28] text-[#231d17] space-y-0.5 flex-1 overflow-hidden">
+        <div className="relative z-10 font-book text-[8px] leading-[1.28] text-[#1A1B1E] space-y-0.5 flex-1 overflow-hidden">
           {character.ataquePrincipal && (
-            <div className="truncate">
-              <strong className="text-[#8f3424]">Ataque:</strong> {character.ataquePrincipal}
+            <div className="line-clamp-2">
+              <strong className="font-sans text-[7.2px] text-[#6B151B]">Ataque:</strong>{' '}
+              {character.ataquePrincipal}
             </div>
           )}
           {character.periciasDestaque && (
             <div className="line-clamp-2">
-              <strong>Perícias:</strong> {character.periciasDestaque}
+              <strong className="font-sans text-[7.2px] text-[#1A1B1E]">Perícias:</strong>{' '}
+              {character.periciasDestaque}
             </div>
           )}
           {character.habilidadesChave.length > 0 && (
             <div className="truncate">
-              <strong>Habilidades:</strong> {character.habilidadesChave.join(' · ')}
+              <strong className="font-sans text-[7.2px] text-[#1A1B1E]">Habilidades:</strong>{' '}
+              {character.habilidadesChave.join(' · ')}
             </div>
           )}
         </div>
 
-        <div className="relative z-10 flex justify-between font-sans font-semibold text-[7px] uppercase tracking-wider text-[#665949] pt-0.5 border-t border-[#7d684f]/30">
+        <div
+          className="relative z-10 flex justify-between font-sans font-semibold text-[6.6px] uppercase tracking-[0.12em] text-[#64615A] pt-1"
+          style={{ borderTop: '0.5px solid rgba(140, 132, 120, 0.35)' }}
+        >
           <span>Lado do Mestre (180°)</span>
           <span>OP2 · França Medieval</span>
         </div>
@@ -131,7 +155,7 @@ const PJTentCard: React.FC<{ character: CharacterTentData }> = ({ character }) =
       {/* FOLD LINE */}
       <div
         className="w-full relative z-20"
-        style={{ borderTop: '0.35mm dashed rgba(68, 56, 42, 0.65)' }}
+        style={{ borderTop: '0.35mm dashed rgba(140, 132, 120, 0.65)' }}
       />
 
       {/* BOTTOM HALF (UPRIGHT 0°) = LADO DOS JOGADORES */}
@@ -139,49 +163,58 @@ const PJTentCard: React.FC<{ character: CharacterTentData }> = ({ character }) =
         className="relative flex flex-col items-center justify-between text-center overflow-hidden"
         style={{
           height: `${TENT_H_MM / 2}mm`,
-          padding: '4.2mm 5mm',
-          backgroundColor: '#fbf7ee',
+          padding: '4.6mm 5.2mm',
+          backgroundColor: '#FAF8F4',
         }}
       >
+        {/* Clean double hairline + corner micro-ticks */}
         <div
           className="absolute pointer-events-none"
           style={{
             inset: '2.2mm',
-            border: '1.2px solid #7d684f',
-            borderRadius: '1.5mm',
+            border: '0.9px solid rgba(140, 132, 120, 0.72)',
+            borderRadius: '0.8mm',
           }}
         />
         <div
           className="absolute pointer-events-none"
           style={{
             inset: '3.4mm',
-            border: '0.5px solid rgba(125, 104, 79, 0.45)',
-            borderRadius: '1mm',
+            border: '0.5px solid rgba(140, 132, 120, 0.36)',
+            borderRadius: '0.5mm',
           }}
         />
+        <div className="absolute top-[1.6mm] left-[1.6mm]"><CornerMicroTick /></div>
+        <div className="absolute top-[1.6mm] right-[1.6mm] scale-x-[-1]"><CornerMicroTick /></div>
+        <div className="absolute bottom-[1.6mm] left-[1.6mm] scale-y-[-1]"><CornerMicroTick /></div>
+        <div className="absolute bottom-[1.6mm] right-[1.6mm] scale-[-1]"><CornerMicroTick /></div>
 
-        <div className="relative z-10 font-sans uppercase tracking-[0.22em] text-[7.4px] font-bold text-[#8f3424]">
+        <div className="relative z-10 font-sans uppercase tracking-[0.22em] text-[6.9px] font-semibold text-[#9A6728]">
           Castelo de Valgris · Século XIII
         </div>
 
         <div className="relative z-10 my-auto">
-          <div className="font-medieval font-extrabold text-[22px] leading-tight text-[#231b13] tracking-wide">
+          <div className="font-medieval font-bold text-[26px] leading-[1.06] text-[#16171A] tracking-[0.01em]">
             {character.apelido ? character.apelido : character.nome}
           </div>
           {character.apelido && (
-            <div className="font-book italic text-[10.5px] text-[#585046] -mt-0.5">
+            <div className="font-book italic text-[10.5px] text-[#52504A] mt-0.5">
               {character.nome}
             </div>
           )}
-          <div className="w-16 h-[1px] bg-[#9b3123]/55 mx-auto my-2" />
-          <div className="font-medieval font-semibold text-[9.5px] uppercase tracking-[0.14em] text-[#5c4833]">
+          <div className="flex items-center justify-center gap-2 my-2">
+            <span className="w-8 h-px bg-[#9A6728]/55" />
+            <span className="text-[9px] leading-none text-[#9A6728]">✦</span>
+            <span className="w-8 h-px bg-[#9A6728]/55" />
+          </div>
+          <div className="font-sans font-semibold text-[8.2px] uppercase tracking-[0.16em] text-[#4E4C47]">
             {character.vocacao} · {character.perfil}
           </div>
         </div>
 
-        <div className="relative z-10 flex items-center justify-between w-full px-2 text-[7.8px] text-[#585046]">
+        <div className="relative z-10 flex items-center justify-between w-full px-2 font-sans text-[7.5px] text-[#52504A]">
           <span className="font-semibold">Nível {character.nivel}</span>
-          <span className="font-medieval text-[#8f3424]">✦</span>
+          <span className="text-[#9A6728]">✦</span>
           <span>
             {character.jogador ? `Jogador: ${character.jogador}` : 'França Medieval'}
           </span>
@@ -193,11 +226,11 @@ const PJTentCard: React.FC<{ character: CharacterTentData }> = ({ character }) =
 
 const MembranaCountdownTentCard: React.FC = () => {
   const states = [
-    { n: '1', name: 'Intacta', desc: 'Sem paran.' },
-    { n: '2', name: 'Estável', desc: '1º círculo' },
-    { n: '3', name: 'Danific.', desc: 'Padrão' },
-    { n: '4', name: 'Arruin.', desc: '1=Contrafl.' },
-    { n: '5', name: 'Rompida', desc: 'DT10/Pavor' },
+    { n: '1', name: 'Intacta', desc: 'Sem paran.', bg: '#FFFFFF', color: '#14232E', border: '#C9D6DF' },
+    { n: '2', name: 'Estável', desc: '1º círculo', bg: '#E9F0F4', color: '#14232E', border: '#B2C5D3' },
+    { n: '3', name: 'Danific.', desc: 'Padrão', bg: '#231C10', color: '#F9E6B3', border: '#231C10' },
+    { n: '4', name: 'Arruin.', desc: '1=Contrafl.', bg: '#6B151B', color: '#FDF7F6', border: '#6B151B' },
+    { n: '5', name: 'Rompida', desc: 'DT10/Pavor', bg: '#450A0E', color: '#FDF7F6', border: '#450A0E' },
   ];
 
   return (
@@ -206,8 +239,8 @@ const MembranaCountdownTentCard: React.FC = () => {
       style={{
         width: `${TENT_W_MM}mm`,
         height: `${TENT_H_MM}mm`,
-        backgroundColor: '#f1f4f6',
-        border: '0.25mm solid rgba(62, 89, 108, 0.45)',
+        backgroundColor: '#F6F9FB',
+        border: '0.25mm solid rgba(77, 108, 128, 0.4)',
       }}
     >
       {/* TOP HALF (ROTATED 180°) = LADO DO MESTRE */}
@@ -215,36 +248,45 @@ const MembranaCountdownTentCard: React.FC = () => {
         className="relative flex flex-col justify-between overflow-hidden"
         style={{
           height: `${TENT_H_MM / 2}mm`,
-          padding: '3.4mm 4.2mm',
+          padding: '3.6mm 4.4mm',
           transform: 'rotate(180deg)',
-          backgroundColor: '#1b2c38',
-          color: '#edf4f8',
+          backgroundColor: '#14232E',
+          color: '#EDF5F9',
         }}
       >
-        <div className="flex items-center justify-between border-b border-white/25 pb-1">
-          <span className="font-medieval font-bold text-[9.5px] uppercase tracking-wider">
+        <div
+          className="flex items-center justify-between pb-1.5"
+          style={{ borderBottom: '0.6px solid rgba(237, 245, 249, 0.22)' }}
+        >
+          <span className="font-medieval font-bold text-[11px] tracking-[0.02em]">
             Membrana & Contagem — Mestre
           </span>
-          <span className="font-sans font-semibold text-[7.2px] opacity-85">Clipe no topo</span>
+          <span className="font-sans font-medium text-[7px] text-[#93B5C9]">Clipe no topo</span>
         </div>
 
-        <div className="font-sans text-[7.3px] leading-[1.28] space-y-0.5 my-1">
-          <div><strong>1. Intacta:</strong> zero paranormal; criatura rebaixa p/ Estável.</div>
-          <div><strong>2. Estável:</strong> sem manifestação; só 1º círculo; sem Medo.</div>
-          <div><strong>3. Danificada:</strong> padrão de casos; todos os círculos funcionam.</div>
-          <div><strong>4. Arruinada:</strong> +1 passo local; 1 = Contrafluxo; Disciplina –1.</div>
-          <div><strong>5. Rompida:</strong> entrar exige Disciplina DT 10 ou Dado de Pavor.</div>
+        <div className="font-book text-[7.8px] leading-[1.3] space-y-0.5 my-1 text-[#DCEBF3]">
+          <div><strong className="font-sans text-[7.2px] text-white">1. Intacta:</strong> zero paranormal; criatura rebaixa p/ Estável.</div>
+          <div><strong className="font-sans text-[7.2px] text-white">2. Estável:</strong> sem manifestação; só 1º círculo; sem Medo.</div>
+          <div><strong className="font-sans text-[7.2px] text-white">3. Danificada:</strong> padrão de casos; todos os círculos funcionam.</div>
+          <div><strong className="font-sans text-[7.2px] text-white">4. Arruinada:</strong> +1 passo local; 1 = Contrafluxo; Disciplina –1.</div>
+          <div><strong className="font-sans text-[7.2px] text-white">5. Rompida:</strong> entrar exige Disciplina DT 10 ou Dado de Pavor.</div>
         </div>
 
-        <div className="rounded bg-white/12 px-2 py-1 font-sans text-[7.2px] leading-tight">
-          <strong>Contagem (1–5):</strong> avance marcos quando o tempo corre ou em falhas críticas. Use clipe colorido no topo!
+        <div
+          className="px-2 py-1 font-sans text-[7px] leading-tight text-[#DCEBF3]"
+          style={{
+            backgroundColor: 'rgba(255,255,255,0.08)',
+            borderLeft: '2px solid #93B5C9',
+          }}
+        >
+          <strong className="text-white">Contagem (1–5):</strong> avance marcos quando o tempo corre ou em falhas críticas. Use clipe colorido no topo!
         </div>
       </div>
 
       {/* FOLD LINE */}
       <div
         className="w-full relative z-20"
-        style={{ borderTop: '0.35mm dashed rgba(62, 89, 108, 0.8)' }}
+        style={{ borderTop: '0.35mm dashed rgba(77, 108, 128, 0.7)' }}
       />
 
       {/* BOTTOM HALF (UPRIGHT 0°) = LADO DOS JOGADORES */}
@@ -252,31 +294,30 @@ const MembranaCountdownTentCard: React.FC = () => {
         className="relative flex flex-col justify-between overflow-hidden"
         style={{
           height: `${TENT_H_MM / 2}mm`,
-          padding: '3.4mm 4mm',
-          backgroundColor: '#eef3f6',
-          color: '#1b2c38',
+          padding: '3.8mm 4.2mm',
+          backgroundColor: '#F6F9FB',
+          color: '#14232E',
         }}
       >
         <div className="text-center">
-          <div className="font-sans uppercase tracking-[0.18em] text-[7.2px] font-bold text-[#3e596c]">
-            Estado da Membrana (Deslize o Clipe)
+          <div className="font-sans uppercase tracking-[0.18em] text-[6.9px] font-bold text-[#2C4E63]">
+            Estado da Membrana · Deslize o Clipe
           </div>
-          <div className="grid grid-cols-5 gap-1 mt-1">
-            {states.map((s, idx) => (
+          <div className="grid grid-cols-5 gap-1 mt-1.5">
+            {states.map((s) => (
               <div
                 key={s.name}
-                className="rounded-[1mm] py-1.5 px-0.5 text-center border"
+                className="rounded-[0.8mm] py-1.5 px-0.5 text-center"
                 style={{
-                  backgroundColor:
-                    idx >= 3 ? '#6c1619' : idx === 2 ? '#4d350b' : '#ffffff',
-                  color: idx >= 2 ? '#ffffff' : '#1b2c38',
-                  borderColor: 'rgba(27,44,56,0.35)',
+                  backgroundColor: s.bg,
+                  color: s.color,
+                  border: `0.7px solid ${s.border}`,
                 }}
               >
-                <div className="font-medieval font-bold text-[7.8px] leading-tight">
+                <div className="font-medieval font-bold text-[8.8px] leading-tight">
                   {s.name}
                 </div>
-                <div className="font-sans font-semibold text-[7px] opacity-90 mt-0.5 leading-[1.1]">
+                <div className="font-sans font-medium text-[6.6px] opacity-85 mt-0.5 leading-[1.1]">
                   {s.desc}
                 </div>
               </div>
@@ -285,26 +326,29 @@ const MembranaCountdownTentCard: React.FC = () => {
         </div>
 
         <div className="text-center mt-1">
-          <div className="font-sans uppercase tracking-[0.18em] text-[7.2px] font-bold text-[#8f3424]">
+          <div className="font-sans uppercase tracking-[0.18em] text-[6.9px] font-bold text-[#6B151B]">
             Contagem Regressiva da Ameaça / Solstício
           </div>
-          <div className="grid grid-cols-5 gap-1.5 mt-1">
+          <div className="grid grid-cols-5 gap-1.5 mt-1.5">
             {[1, 2, 3, 4, 5].map((n) => (
               <div
                 key={n}
-                className="rounded-[1.2mm] py-1.5 border-[1.2px] flex flex-col items-center justify-center"
+                className="rounded-[0.8mm] py-1.5 flex flex-col items-center justify-center"
                 style={{
-                  borderColor: n === 5 ? '#8f2428' : '#3e596c',
-                  backgroundColor: n === 5 ? '#f4d9d5' : '#ffffff',
+                  border: n === 5 ? '1px solid #6B151B' : '0.8px solid #B2C5D3',
+                  backgroundColor: n === 5 ? '#F6ECEA' : '#FFFFFF',
                 }}
               >
                 <span
-                  className="font-medieval font-extrabold text-[13.5px] leading-none"
-                  style={{ color: n === 5 ? '#6c1619' : '#1b2c38' }}
+                  className="font-medieval font-bold text-[15.5px] leading-none tabular-nums"
+                  style={{ color: n === 5 ? '#6B151B' : '#14232E' }}
                 >
                   {n}
                 </span>
-                <span className="font-sans font-semibold text-[7px] uppercase opacity-85 mt-0.5">
+                <span
+                  className="font-sans font-semibold text-[6.6px] uppercase tracking-wider mt-0.5"
+                  style={{ color: n === 5 ? '#6B151B' : '#4D6C80' }}
+                >
                   {n === 5 ? 'Clímax' : `M${n}`}
                 </span>
               </div>
@@ -396,7 +440,7 @@ export const TentCardsSheet: React.FC<TentCardsSheetProps> = ({
                       y1={l.y1}
                       x2={l.x2}
                       y2={l.y2}
-                      stroke="#2b2520"
+                      stroke="#1E2024"
                       strokeWidth="0.24"
                     />
                   </g>

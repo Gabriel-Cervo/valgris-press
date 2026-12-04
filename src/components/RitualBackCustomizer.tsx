@@ -45,9 +45,9 @@ export const RitualBackCustomizer: React.FC<RitualBackCustomizerProps> = ({
         color: 'var(--ui-text)',
       }}
     >
-      {/* Compact single-row header strip so the A4 sheet stays above the fold */}
-      <div className="px-3.5 py-2 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
+      {/* Compact single-row header strip aligned with the 210mm A4 sheet below */}
+      <div className="px-3.5 py-2 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0 flex-1">
           <div className="flex items-center gap-1.5 shrink-0">
             {RITUAL_ELEMENTS.map((el) => {
               const palette = ELEMENT_PALETTES[el];
@@ -58,7 +58,7 @@ export const RitualBackCustomizer: React.FC<RitualBackCustomizerProps> = ({
                   title={`Verso de ${palette.label}${hasCustom ? ' (imagem personalizada)' : ' (SVG autoral)'}`}
                   className="relative w-[22px] h-[36px] rounded-[3px] overflow-hidden shadow-sm border"
                   style={{
-                    borderColor: hasCustom ? 'var(--ui-accent)' : 'rgba(255,255,255,0.2)',
+                    borderColor: hasCustom ? 'var(--ui-accent)' : 'var(--ui-border-strong)',
                   }}
                 >
                   <RitualCardBack elemento={el} customImageUrl={customBacks[el]} />
@@ -67,25 +67,15 @@ export const RitualBackCustomizer: React.FC<RitualBackCustomizerProps> = ({
             })}
           </div>
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <h3 className="font-medieval font-bold text-xs uppercase tracking-wider truncate">
-                Versos Elementais SVG
-              </h3>
-              <span
-                className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full"
-                style={{
-                  background: 'var(--ui-accent-soft)',
-                  color: 'var(--ui-accent)',
-                }}
-              >
-                5 elementos{customCount > 0 ? ` · ${customCount} custom` : ''}
-              </span>
-            </div>
+            <h3 className="font-medieval font-bold text-[15px] tracking-[0.01em] leading-tight truncate">
+              Versos Elementais
+            </h3>
             <p
-              className="text-[11px] truncate hidden sm:block"
+              className="text-[11px] truncate hidden sm:block mt-0.5"
               style={{ color: 'var(--ui-muted)' }}
             >
-              Sangue · Morte · Conhecimento · Energia · Medo (aplicados em Gutter Fold & Duplex)
+              Sangue · Morte · Conhecimento · Energia · Medo
+              {customCount > 0 ? ` · ${customCount} custom` : ''}
             </p>
           </div>
         </div>
@@ -93,11 +83,10 @@ export const RitualBackCustomizer: React.FC<RitualBackCustomizerProps> = ({
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="ui-btn-ghost inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border"
-          style={{ borderColor: 'var(--ui-border)' }}
+          className="ui-btn-secondary shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold whitespace-nowrap"
         >
           <ImagePlus size={13} style={{ color: 'var(--ui-accent)' }} />
-          <span>Personalizar versos (PNG/JPG)</span>
+          <span>Personalizar versos</span>
           {expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
         </button>
       </div>
@@ -123,15 +112,9 @@ export const RitualBackCustomizer: React.FC<RitualBackCustomizerProps> = ({
                 <div className="w-[52px] h-[88px] rounded overflow-hidden shadow-md border border-black/25">
                   <RitualCardBack elemento={el} customImageUrl={customBacks[el]} />
                 </div>
-                <div className="text-[11px] font-medieval font-bold">{palette.label}</div>
+                <div className="text-[12px] font-medieval font-bold">{palette.label}</div>
                 <div className="flex items-center gap-1">
-                  <label
-                    className="cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[10px] font-semibold ui-btn-ghost"
-                    style={{
-                      background: 'var(--ui-surface-strong)',
-                      borderColor: 'var(--ui-border)',
-                    }}
-                  >
+                  <label className="cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10.5px] font-semibold ui-btn-secondary">
                     <ImagePlus size={11} />
                     <span>{hasCustom ? 'Trocar' : 'Imagem'}</span>
                     <input

@@ -686,35 +686,25 @@ export default function App() {
         }}
       >
         {/* Main Row */}
-        <div className="px-4 py-2 flex items-center justify-between gap-3">
+        <div className="px-4 py-2.5 flex items-center justify-between gap-3">
           {/* Brand */}
           <div className="flex items-center gap-2.5 shrink-0">
             <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center shadow-inner font-medieval font-extrabold text-base"
+              className="w-8 h-8 rounded-lg flex items-center justify-center font-medieval font-bold text-lg"
               style={{
-                background: 'var(--ui-accent)',
-                color: 'var(--ui-accent-text)',
+                background: 'var(--ui-surface-subtle)',
+                border: '1px solid var(--ui-border-strong)',
+                color: 'var(--ui-accent)',
               }}
             >
               V
             </div>
             <div className="leading-tight">
-              <div className="flex items-center gap-2">
-                <h1 className="font-medieval font-bold text-sm tracking-wide">
-                  Valgris Press
-                </h1>
-                <span
-                  className="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded"
-                  style={{
-                    background: 'var(--ui-segment-bg)',
-                    color: 'var(--ui-muted)',
-                  }}
-                >
-                  A4 Print Studio
-                </span>
-              </div>
+              <h1 className="font-medieval font-bold text-[17px] tracking-[0.01em]">
+                Valgris Press
+              </h1>
               <p className="text-[10.5px] hidden md:block" style={{ color: 'var(--ui-muted)' }}>
-                França Medieval · OP2 Beta 1.2
+                França Medieval · OP2
               </p>
             </div>
           </div>
@@ -722,7 +712,7 @@ export default function App() {
           {/* 5 Main Tabs */}
           <nav
             aria-label="Módulos do ateliê"
-            className="flex items-center gap-1 p-1 rounded-xl border overflow-x-auto"
+            className="flex items-center gap-0.5 p-1 rounded-xl border overflow-x-auto"
             style={{
               background: 'var(--ui-segment-bg)',
               borderColor: 'var(--ui-border)',
@@ -742,26 +732,20 @@ export default function App() {
                     setSearchQuery('');
                     setElementFilter('all');
                   }}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap"
+                  className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12.5px] transition-colors whitespace-nowrap ${
+                    active ? 'font-semibold' : 'font-medium'
+                  }`}
                   style={{
                     background: active ? 'var(--ui-segment-active)' : 'transparent',
                     color: active ? 'var(--ui-segment-active-text)' : 'var(--ui-muted)',
-                    boxShadow: active ? '0 1px 3px rgba(0,0,0,0.18)' : 'none',
+                    boxShadow: active ? '0 1px 2px rgba(0,0,0,0.12)' : 'none',
                   }}
                 >
                   {tab.icon}
                   <span className="hidden xl:inline">{tab.label}</span>
                   <span className="xl:hidden">{tab.short}</span>
                   {badgeCount !== undefined && badgeCount > 0 && (
-                    <span
-                      className="text-[10px] font-bold px-1.5 py-0.2 rounded-full tabular-nums"
-                      style={{
-                        background: active
-                          ? 'var(--ui-accent-soft)'
-                          : 'var(--ui-surface-hover)',
-                        color: active ? 'var(--ui-accent)' : 'var(--ui-muted)',
-                      }}
-                    >
+                    <span className="text-[10.5px] opacity-65 tabular-nums font-medium">
                       {badgeCount}
                     </span>
                   )}
@@ -770,16 +754,16 @@ export default function App() {
             })}
           </nav>
 
-          {/* Right controls: Preflight, Theme Toggle, Sheets Pill, Primary Print CTA */}
-          <div className="flex items-center gap-2 shrink-0 relative">
+          {/* Right controls: Preflight, Theme Toggle, Sheets Counter, Single Primary CTA */}
+          <div className="flex items-center gap-1.5 shrink-0 relative">
             <button
               type="button"
               onClick={() => setShowPreflight((v) => !v)}
               title="Guia rápido de pré-impressão A4"
               aria-label="Guia de pré-impressão A4"
               aria-expanded={showPreflight}
-              className="ui-btn-ghost p-2 rounded-lg border"
-              style={{ borderColor: 'var(--ui-border)' }}
+              className="ui-btn-ghost p-2 rounded-lg"
+              style={{ color: 'var(--ui-muted)' }}
             >
               <HelpCircle size={15} />
             </button>
@@ -789,26 +773,27 @@ export default function App() {
               onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
               title={
                 theme === 'dark'
-                  ? 'Mudar para Cartografia Clara'
-                  : 'Mudar para Floresta & Tinta Escura'
+                  ? 'Mudar para Papel Alabastro'
+                  : 'Mudar para Estúdio Obsidiana'
               }
               aria-label="Alternar tema claro/escuro"
-              className="ui-btn-ghost p-2 rounded-lg border"
-              style={{ borderColor: 'var(--ui-border)' }}
+              className="ui-btn-ghost p-2 rounded-lg"
+              style={{ color: 'var(--ui-muted)' }}
             >
               {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
             </button>
 
-            <div
-              className="hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-lg border text-xs font-semibold tabular-nums"
-              style={{
-                background: 'var(--ui-surface-subtle)',
-                borderColor: 'var(--ui-border)',
-                color: 'var(--ui-text)',
-              }}
+            <span
+              className="hidden sm:inline-block h-4 w-px mx-1"
+              style={{ background: 'var(--ui-divider)' }}
+            />
+
+            <span
+              className="hidden sm:inline-block px-1.5 text-xs font-medium tabular-nums"
+              style={{ color: 'var(--ui-muted)' }}
             >
               {totalA4Sheets} {totalA4Sheets === 1 ? 'folha A4' : 'folhas A4'}
-            </div>
+            </span>
 
             <button
               type="button"
@@ -821,9 +806,9 @@ export default function App() {
                 }
               }}
               disabled={totalA4Sheets === 0}
-              className="ui-btn-accent flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold shadow-sm whitespace-nowrap"
+              className="ui-btn-accent ml-1 flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold shadow-sm whitespace-nowrap"
             >
-              <Printer size={15} />
+              <Printer size={14} />
               <span>Imprimir / PDF</span>
             </button>
 
@@ -907,10 +892,11 @@ export default function App() {
                         onClick={() =>
                           setPrintSettings((s) => ({ ...s, mode: m.id }))
                         }
-                        className="px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors"
+                        className="px-2.5 py-1 rounded-md text-[11.5px] font-semibold transition-colors"
                         style={{
-                          background: active ? 'var(--ui-accent)' : 'transparent',
-                          color: active ? 'var(--ui-accent-text)' : 'var(--ui-muted)',
+                          background: active ? 'var(--ui-segment-active)' : 'transparent',
+                          color: active ? 'var(--ui-segment-active-text)' : 'var(--ui-muted)',
+                          boxShadow: active ? '0 1px 2px rgba(0,0,0,0.12)' : 'none',
                         }}
                       >
                         {m.label}
@@ -1135,7 +1121,7 @@ export default function App() {
         {/* LEFT SIDEBAR (NO-PRINT) */}
         {sidebarOpen && (
           <aside
-            className="no-print w-[320px] shrink-0 border-r flex flex-col min-h-0 overflow-hidden"
+            className="no-print w-[304px] shrink-0 border-r flex flex-col min-h-0 overflow-hidden"
             style={{
               background: 'var(--ui-surface-strong)',
               borderColor: 'var(--ui-border)',
@@ -1151,21 +1137,17 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setEditingCard(null)}
-                    className="ui-btn-accent flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold"
+                    className="ui-btn-secondary flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold"
                   >
-                    <Plus size={14} />
+                    <Plus size={14} style={{ color: 'var(--ui-accent)' }} />
                     <span>Nova Carta</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowMarkdownImport(true)}
-                    className="ui-btn-ghost flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold"
-                    style={{
-                      borderColor: 'var(--ui-border)',
-                      background: 'var(--ui-surface-subtle)',
-                    }}
+                    className="ui-btn-secondary flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold"
                   >
-                    <FileCode2 size={14} style={{ color: 'var(--ui-accent)' }} />
+                    <FileCode2 size={14} style={{ color: 'var(--ui-muted)' }} />
                     <span>Colar ```card</span>
                   </button>
                 </div>
@@ -1174,11 +1156,8 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleExportJson}
-                    className="ui-btn-ghost flex-1 flex items-center justify-center gap-1 py-1 rounded-md border font-medium"
-                    style={{
-                      borderColor: 'var(--ui-border)',
-                      color: 'var(--ui-muted)',
-                    }}
+                    className="ui-btn-ghost flex-1 flex items-center justify-center gap-1 py-1 rounded-md font-medium"
+                    style={{ color: 'var(--ui-muted)' }}
                   >
                     <Download size={12} />
                     <span>Exportar JSON</span>
@@ -1186,11 +1165,8 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => jsonInputRef.current?.click()}
-                    className="ui-btn-ghost flex-1 flex items-center justify-center gap-1 py-1 rounded-md border font-medium"
-                    style={{
-                      borderColor: 'var(--ui-border)',
-                      color: 'var(--ui-muted)',
-                    }}
+                    className="ui-btn-ghost flex-1 flex items-center justify-center gap-1 py-1 rounded-md font-medium"
+                    style={{ color: 'var(--ui-muted)' }}
                   >
                     <Upload size={12} />
                     <span>Importar</span>
@@ -1200,11 +1176,8 @@ export default function App() {
                     title="Restaurar baralho sincronizado do Vault Obsidian"
                     aria-label="Restaurar baralho do Vault Obsidian"
                     onClick={handleResetToVault}
-                    className="ui-btn-ghost p-1.5 rounded-md border"
-                    style={{
-                      borderColor: 'var(--ui-border)',
-                      color: 'var(--ui-muted)',
-                    }}
+                    className="ui-btn-ghost p-1.5 rounded-md"
+                    style={{ color: 'var(--ui-muted)' }}
                   >
                     <RotateCcw size={12} />
                   </button>
@@ -1297,14 +1270,11 @@ export default function App() {
                   return (
                     <label
                       key={item.id}
-                      className="flex items-start gap-2.5 p-2.5 rounded-lg border cursor-pointer transition-colors"
+                      className="ui-row-hover flex items-start gap-2.5 px-2.5 py-2 rounded-lg border border-transparent cursor-pointer transition-colors"
                       style={{
                         background: checked
-                          ? 'var(--ui-surface-subtle)'
+                          ? 'var(--ui-row-selected)'
                           : 'transparent',
-                        borderColor: checked
-                          ? 'var(--ui-border-strong)'
-                          : 'var(--ui-border)',
                         opacity: checked ? 1 : 0.6,
                       }}
                     >
@@ -1323,7 +1293,7 @@ export default function App() {
                         style={{ accentColor: 'var(--ui-accent)' }}
                       />
                       <div className="min-w-0">
-                        <div className="text-xs font-bold truncate">{label}</div>
+                        <div className="text-[12.5px] font-semibold truncate">{label}</div>
                         <div
                           className="text-[11px] truncate"
                           style={{ color: 'var(--ui-muted)' }}
@@ -1430,11 +1400,11 @@ export default function App() {
                             key={f.id}
                             type="button"
                             onClick={() => setConditionFilter(f.id)}
-                            className="px-2 py-0.5 rounded-full text-[10.5px] font-semibold border transition-colors tabular-nums"
+                            className="px-2 py-0.5 rounded-md text-[10.5px] font-semibold border transition-colors tabular-nums"
                             style={{
-                              background: active ? 'var(--ui-accent)' : 'transparent',
-                              color: active ? 'var(--ui-accent-text)' : 'var(--ui-muted)',
-                              borderColor: active ? 'var(--ui-accent)' : 'var(--ui-border)',
+                              background: active ? 'var(--ui-segment-active)' : 'transparent',
+                              color: active ? 'var(--ui-segment-active-text)' : 'var(--ui-muted)',
+                              borderColor: active ? 'var(--ui-border-strong)' : 'var(--ui-border)',
                             }}
                           >
                             {f.label}
@@ -1493,8 +1463,8 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Card list */}
-                <div className="flex-1 overflow-y-auto p-2 space-y-1.5">
+                {/* Card list (Zero Box Fatigue + Progressive Disclosure) */}
+                <div className="flex-1 overflow-y-auto p-2 space-y-0.5">
                   {tabCards.length === 0 ? (
                     <div className="py-10 px-4 text-center space-y-2.5">
                       <p className="text-xs font-semibold" style={{ color: 'var(--ui-text)' }}>
@@ -1506,8 +1476,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={clearFilters}
-                        className="ui-btn-ghost px-3 py-1 rounded-lg border text-xs font-semibold"
-                        style={{ borderColor: 'var(--ui-border)' }}
+                        className="ui-btn-secondary px-3 py-1 rounded-lg text-xs font-semibold"
                       >
                         Limpar filtros
                       </button>
@@ -1516,6 +1485,17 @@ export default function App() {
                     tabCards.map((card) => {
                       const selected = selectedIds.has(card.id);
                       const palette = ELEMENT_PALETTES[card.elemento];
+                      const metaDetail =
+                        card.cargas === 'unico'
+                          ? 'Uso único'
+                          : typeof card.cargas === 'number'
+                            ? `${card.cargas} cargas`
+                            : card.codigo || card.circulo || palette.label;
+                      const secondaryLine = card.subtitulo
+                        ? card.subtitulo.toLowerCase().includes(metaDetail.toLowerCase())
+                          ? card.subtitulo
+                          : `${card.subtitulo} · ${metaDetail}`
+                        : metaDetail;
                       return (
                         <div
                           key={card.id}
@@ -1532,39 +1512,33 @@ export default function App() {
                               );
                             }
                           }}
-                          className="group rounded-lg border p-2 cursor-pointer transition-colors select-none"
+                          className={`group ui-row-hover relative rounded-lg px-2.5 py-2 border border-transparent cursor-pointer transition-all select-none ${
+                            selected ? 'opacity-100' : 'opacity-60 hover:opacity-90'
+                          }`}
                           style={{
                             background: selected
-                              ? 'var(--ui-surface-subtle)'
+                              ? 'var(--ui-row-selected)'
                               : 'transparent',
-                            borderColor: selected
-                              ? 'var(--ui-border-strong)'
-                              : 'var(--ui-border)',
-                            opacity: selected ? 1 : 0.58,
                           }}
                         >
-                          <div className="flex items-start gap-2">
+                          <div className="flex items-center gap-2.5">
                             <span
-                              className="mt-0.5 shrink-0"
+                              className="shrink-0"
                               style={{
                                 color: selected ? 'var(--ui-accent)' : 'var(--ui-muted)',
                               }}
                             >
-                              {selected ? <CheckSquare size={15} /> : <Square size={15} />}
+                              {selected ? <CheckSquare size={14} /> : <Square size={14} />}
                             </span>
 
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-1.5">
-                                <span
-                                  className="w-2 h-2 rounded-full shrink-0"
-                                  style={{ backgroundColor: palette.accent }}
-                                />
-                                <span className="text-xs font-bold truncate">
+                                <span className="text-[12.5px] font-semibold truncate">
                                   {card.titulo}
                                 </span>
                                 {card.ativa && (
                                   <span
-                                    className="text-[9.5px] font-bold uppercase px-1.5 py-0.2 rounded"
+                                    className="text-[9.5px] font-semibold uppercase tracking-wide px-1.5 py-0.2 rounded shrink-0"
                                     style={{
                                       background: 'var(--ui-accent-soft)',
                                       color: 'var(--ui-accent)',
@@ -1575,7 +1549,7 @@ export default function App() {
                                 )}
                                 {card.exemplo && (
                                   <span
-                                    className="text-[9.5px] font-bold uppercase px-1.5 py-0.2 rounded"
+                                    className="text-[9.5px] font-semibold uppercase tracking-wide px-1.5 py-0.2 rounded shrink-0"
                                     style={{
                                       background: 'var(--ui-warn-bg)',
                                       color: 'var(--ui-warn-text)',
@@ -1585,31 +1559,26 @@ export default function App() {
                                   </span>
                                 )}
                               </div>
-                              {card.subtitulo && (
-                                <div
-                                  className="text-[10.5px] truncate"
-                                  style={{ color: 'var(--ui-muted)' }}
-                                >
-                                  {card.subtitulo}
-                                </div>
-                              )}
+                              <div
+                                className="flex items-center gap-1.5 text-[11px] truncate mt-0.5"
+                                style={{ color: 'var(--ui-muted)' }}
+                              >
+                                <span
+                                  className="w-1.5 h-1.5 rounded-full shrink-0"
+                                  style={{ backgroundColor: palette.accent }}
+                                />
+                                <span className="truncate">{secondaryLine}</span>
+                              </div>
                             </div>
-                          </div>
 
-                          <div className="mt-1.5 pl-6 flex items-center justify-between gap-1">
-                            <span
-                              className="text-[10.5px] truncate"
-                              style={{ color: 'var(--ui-muted)' }}
-                            >
-                              {card.cargas === 'unico'
-                                ? 'Uso único'
-                                : typeof card.cargas === 'number'
-                                  ? `${card.cargas} cargas`
-                                  : card.codigo || card.circulo || palette.label}
-                            </span>
-
+                            {/* Progressive Disclosure Action Icons (overlay on hover/focus so titles never truncate prematurely) */}
                             <div
-                              className="flex items-center gap-0.5 opacity-80 group-hover:opacity-100"
+                              className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5 pl-3 pr-1 py-0.5 rounded-md opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto transition-opacity"
+                              style={{
+                                background: 'var(--ui-surface-strong)',
+                                boxShadow: '0 2px 8px rgba(0,0,0,0.18)',
+                                border: '1px solid var(--ui-border)',
+                              }}
                               onClick={(e) => e.stopPropagation()}
                               onDoubleClick={(e) => e.stopPropagation()}
                             >
@@ -1649,7 +1618,7 @@ export default function App() {
                                 title="Remover carta"
                                 aria-label={`Remover ${card.titulo}`}
                                 onClick={() => handleDeleteCard(card.id)}
-                                className="p-1 rounded transition-colors hover:opacity-100"
+                                className="ui-btn-ghost p-1 rounded"
                                 style={{ color: 'var(--ui-danger-text)' }}
                               >
                                 <Trash2 size={12} />
@@ -1692,7 +1661,7 @@ export default function App() {
           className="print-only-container ui-desk-stage flex-1 overflow-auto relative"
         >
           {activeTab === 'rituais' && (
-            <div className="max-w-4xl mx-auto px-4 pt-3">
+            <div className="max-w-[794px] mx-auto px-5 pt-4">
               <RitualBackCustomizer
                 customBacks={customRitualBacks}
                 onSetCustomBack={handleSetCustomBack}
@@ -1859,7 +1828,7 @@ export default function App() {
             role="status"
             className="no-print ui-panel-strong animate-ui-up absolute bottom-4 left-5 z-40 rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-xs"
             style={{
-              left: sidebarOpen ? '340px' : '20px',
+              left: sidebarOpen ? '324px' : '20px',
               borderColor: 'var(--ui-border-strong)',
             }}
           >

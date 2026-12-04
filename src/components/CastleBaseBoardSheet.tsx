@@ -47,8 +47,8 @@ export const CastleBaseBoardSheet: React.FC<CastleBaseBoardSheetProps> = ({
           className="a4-sheet origin-top-left flex flex-col"
           style={{
             transform: `scale(${previewZoom})`,
-            backgroundColor: '#f7f2e6',
-            color: '#1e1914',
+            backgroundColor: '#FAF8F4',
+            color: '#1A1B1E',
           }}
         >
           {/* ================= TOP HALF: BASE DASHBOARD (148.5 mm) ================= */}
@@ -56,39 +56,43 @@ export const CastleBaseBoardSheet: React.FC<CastleBaseBoardSheetProps> = ({
             className="relative flex flex-col justify-between"
             style={{
               height: '148.5mm',
-              padding: '6.5mm 8.5mm 5mm',
-              borderBottom: '0.35mm dashed rgba(68, 56, 42, 0.5)',
+              padding: '6.8mm 8.8mm 5.2mm',
+              borderBottom: '0.35mm dashed rgba(140, 132, 120, 0.55)',
+              backgroundColor: '#FAF8F4',
             }}
           >
-            {/* Outer subtle ornamental frame */}
+            {/* Clean architectural outer hairline */}
             <div
               className="absolute pointer-events-none"
               style={{
                 inset: '4mm 5.5mm 3mm',
-                border: '1px solid rgba(125, 104, 79, 0.55)',
-                borderRadius: '2mm',
+                border: '0.8px solid rgba(140, 132, 120, 0.45)',
+                borderRadius: '1.2mm',
               }}
             />
 
             {/* Header */}
-            <div className="relative z-10 flex items-center justify-between border-b border-[#7d684f]/40 pb-1.5">
+            <div
+              className="relative z-10 flex items-end justify-between pb-2"
+              style={{ borderBottom: '0.8px solid rgba(140, 132, 120, 0.38)' }}
+            >
               <div>
-                <div className="font-sans uppercase tracking-[0.2em] text-[7.5px] text-[#8f3424] font-bold">
+                <div className="font-sans uppercase tracking-[0.2em] text-[7.2px] text-[#8A5A14] font-bold">
                   França Medieval · Ordem Paranormal 2 (Homebrew)
                 </div>
-                <h1 className="font-medieval text-[19px] font-bold tracking-wide text-[#2c2219] leading-tight">
+                <h1 className="font-medieval text-[21px] font-bold tracking-[0.01em] text-[#16171A] leading-[1.08] mt-0.5">
                   {base.nome} — Prancha da Base
                 </h1>
               </div>
               <div className="text-right">
-                <div className="font-sans font-bold text-[7.5px] uppercase tracking-wider text-[#5d5347]">
+                <div className="font-sans font-semibold text-[7px] uppercase tracking-[0.16em] text-[#64615A]">
                   Alas Ativas
                 </div>
-                <div className="flex gap-1 mt-0.5 justify-end">
+                <div className="flex gap-1 mt-1 justify-end">
                   {base.alasAtivas.map((ala) => (
                     <span
                       key={ala}
-                      className="px-2 py-0.5 rounded-[2px] text-[8px] font-bold bg-[#3c3127] text-[#f7f1e3]"
+                      className="px-2 py-0.5 rounded-[2px] text-[7.8px] font-semibold bg-[#1E2024] text-[#FAF8F4]"
                     >
                       {ala}
                     </span>
@@ -98,12 +102,12 @@ export const CastleBaseBoardSheet: React.FC<CastleBaseBoardSheetProps> = ({
             </div>
 
             {/* Row 1: Nível de Atenção (0-6) */}
-            <div className="relative z-10 mt-1.5 rounded-[1.5mm] p-2 bg-[#fbf8f0] border border-[#7d684f]/45">
-              <div className="flex items-center justify-between mb-1.5 gap-2">
-                <span className="font-medieval font-bold text-[10px] uppercase tracking-wider text-[#6c1619]">
+            <div className="relative z-10 mt-2">
+              <div className="flex items-baseline justify-between mb-1.5 gap-2">
+                <span className="font-medieval font-bold text-[11.5px] tracking-[0.02em] text-[#6B151B]">
                   Trilha de Nível de Atenção (0 – 6)
                 </span>
-                <span className="text-[7.6px] text-[#4b4135]">
+                <span className="font-sans text-[7.3px] text-[#52504A]">
                   Sobe <strong>+1</strong> a cada 2 alas restauradas · Fim da Fase de Abrigo: role{' '}
                   <strong>1d12 ≤ Atenção</strong> (+1 temp. obra grande)
                 </span>
@@ -123,17 +127,22 @@ export const CastleBaseBoardSheet: React.FC<CastleBaseBoardSheetProps> = ({
                   return (
                     <div
                       key={level}
-                      className="rounded-[1.2mm] py-1.5 px-1 text-center border flex flex-col items-center justify-center"
+                      className="rounded-[1mm] py-1.5 px-1 text-center flex flex-col items-center justify-center"
                       style={{
-                        backgroundColor: isCurrent ? '#8f3424' : '#f4ede0',
-                        borderColor: isCurrent ? '#6c1619' : 'rgba(125,104,79,0.5)',
-                        color: isCurrent ? '#fff8f2' : '#2c2219',
+                        backgroundColor: isCurrent ? '#6B151B' : '#FFFFFF',
+                        border: isCurrent
+                          ? '0.8px solid #6B151B'
+                          : '0.7px solid #D8D3C9',
+                        color: isCurrent ? '#FDF7F6' : '#1A1B1E',
                       }}
                     >
-                      <div className="font-medieval text-[15px] font-extrabold leading-none">
+                      <div className="font-medieval text-[17px] font-bold leading-none tabular-nums">
                         {level}
                       </div>
-                      <div className="font-sans font-semibold text-[7px] leading-[1.15] mt-1 opacity-90">
+                      <div
+                        className="font-sans font-medium text-[6.8px] leading-[1.15] mt-1"
+                        style={{ color: isCurrent ? 'rgba(253,247,246,0.9)' : '#52504A' }}
+                      >
                         {labels[level]}
                       </div>
                     </div>
@@ -142,62 +151,89 @@ export const CastleBaseBoardSheet: React.FC<CastleBaseBoardSheetProps> = ({
               </div>
             </div>
 
-            {/* Row 2: Two columns */}
-            <div className="relative z-10 mt-1.5 grid grid-cols-12 gap-2.5 flex-1 min-h-0">
-              <div className="col-span-6 flex flex-col gap-1.5">
+            {/* Row 2: Two balanced editorial columns */}
+            <div
+              className="relative z-10 mt-2.5 pt-2.5 grid grid-cols-12 gap-4 flex-1 min-h-0"
+              style={{ borderTop: '0.6px solid rgba(140, 132, 120, 0.35)' }}
+            >
+              {/* Left Column: Pratas + Suprimento + Tempo no Castelo */}
+              <div className="col-span-6 flex flex-col justify-between gap-2">
                 {/* Pratas do Grupo */}
-                <div className="rounded-[1.5mm] p-2 bg-[#fbf8f0] border border-[#7d684f]/45">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-medieval font-bold text-[9.5px] uppercase tracking-wider text-[#2c2219]">
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="font-medieval font-bold text-[11px] tracking-[0.02em] text-[#1A1B1E]">
                       Tesouro — Moedas de Prata
                     </span>
-                    <span className="text-[7.5px] font-semibold px-1.5 py-0.5 rounded bg-[#e8dec8] text-[#3c3127]">
+                    <span className="font-sans text-[7.2px] font-semibold px-1.5 py-0.5 rounded-[2px] bg-[#F2EFE9] text-[#262421] tabular-nums">
                       Vault: {base.pratasAtuais} pratas
                     </span>
                   </div>
-                  <div className="grid grid-cols-5 gap-1.5 mt-1">
+                  <div className="grid grid-cols-5 gap-1.5">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <div
                         key={i}
-                        className="h-[7.5mm] rounded-[1mm] border border-dashed border-[#7d684f]/65 bg-white flex items-end justify-end p-1 text-[7.2px] font-semibold text-[#6b5e4f]"
+                        className="h-[8mm] rounded-[0.8mm] bg-[#FFFFFF] flex items-end justify-end p-1 text-[7.5px] font-semibold text-[#52504A] tabular-nums"
+                        style={{ border: '0.7px solid #D8D3C9' }}
                       >
                         {i === 0 ? `${base.pratasAtuais}` : ''}
                       </div>
                     ))}
                   </div>
-                  <div className="text-[7.3px] text-[#4b4135] mt-1 leading-tight">
-                    <strong>1–2 pratas:</strong> pousada/ferreiro · <strong>3–10:</strong> armas/reformas ·{' '}
-                    <strong>Vilarejos:</strong> prefira escambo.
+                  <div className="font-sans text-[7.2px] text-[#52504A] mt-1.5 leading-[1.3]">
+                    <strong className="text-[#1A1B1E]">1–2 pratas:</strong> pousada/ferreiro ·{' '}
+                    <strong className="text-[#1A1B1E]">3–10:</strong> armas/reformas ·{' '}
+                    <strong className="text-[#1A1B1E]">Vilarejos:</strong> prefira escambo.
                   </div>
                 </div>
 
                 {/* Dado de Suprimento + Tempo no Castelo */}
-                <div className="rounded-[1.5mm] p-2 bg-[#fbf8f0] border border-[#7d684f]/45 flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-medieval font-bold text-[9.5px] uppercase tracking-wider text-[#2c2219]">
-                      Dado de Suprimento
-                    </span>
-                    <div className="flex items-center gap-1">
-                      {['d4', 'd6', 'd8', 'd10'].map((die) => (
-                        <span
-                          key={die}
-                          className="px-1.5 py-0.5 rounded text-[7.8px] font-bold border"
-                          style={{
-                            backgroundColor:
-                              die === base.dadoSuprimentoAtual ? '#3c3127' : '#ffffff',
-                            color:
-                              die === base.dadoSuprimentoAtual ? '#f7f1e3' : '#3c3127',
-                            borderColor: '#7d684f',
-                          }}
-                        >
-                          {die}
-                        </span>
-                      ))}
+                <div
+                  className="pt-2 flex flex-col gap-2"
+                  style={{ borderTop: '0.6px solid rgba(140, 132, 120, 0.32)' }}
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="font-medieval font-bold text-[11px] tracking-[0.02em] text-[#1A1B1E]">
+                        Dado de Suprimento
+                      </span>
+                      <div className="flex items-center gap-1">
+                        {['d4', 'd6', 'd8', 'd10'].map((die) => (
+                          <span
+                            key={die}
+                            className="px-2 py-0.5 rounded-[2px] text-[7.6px] font-bold tabular-nums"
+                            style={{
+                              backgroundColor:
+                                die === base.dadoSuprimentoAtual ? '#1E2024' : '#FFFFFF',
+                              color:
+                                die === base.dadoSuprimentoAtual ? '#FAF8F4' : '#3A3935',
+                              border:
+                                die === base.dadoSuprimentoAtual
+                                  ? '0.7px solid #1E2024'
+                                  : '0.7px solid #D8D3C9',
+                            }}
+                          >
+                            {die}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="font-sans text-[7.1px] text-[#52504A] leading-[1.3]">
+                      Ao acampar ou viajar, role o dado atual: resultado{' '}
+                      <strong className="text-[#1A1B1E]">1–2</strong> reduz 1 passo (reabastece no Castelo ou vila).
                     </div>
                   </div>
-                  <div className="text-[7.4px] text-[#2c2219] leading-[1.28] mt-1">
-                    <strong>Tempo no Castelo (1 atividade/PJ por abrigo):</strong>
-                    <ul className="mt-0.5 space-y-0.5 list-disc pl-3.5">
+
+                  <div
+                    className="px-2.5 py-2"
+                    style={{
+                      backgroundColor: '#F2EFE9',
+                      borderLeft: '2px solid #9A6728',
+                    }}
+                  >
+                    <div className="font-sans font-bold text-[7.2px] uppercase tracking-[0.08em] text-[#262421] mb-1">
+                      Tempo no Castelo (1 atividade/PJ por abrigo)
+                    </div>
+                    <ul className="font-book text-[8.1px] text-[#1A1B1E] leading-[1.36] space-y-1 list-disc pl-3.5">
                       <li>
                         <strong>Treinar perícia:</strong> +1 passo temp. (Mestre d10+: Relógio 3–4 = perm.)
                       </li>
@@ -209,33 +245,54 @@ export const CastleBaseBoardSheet: React.FC<CastleBaseBoardSheetProps> = ({
                       </li>
                     </ul>
                   </div>
+
+                  <div
+                    className="font-book italic text-[7.7px] text-[#52504A] pt-1.5"
+                    style={{ borderTop: '0.6px solid rgba(140, 132, 120, 0.32)' }}
+                  >
+                    Descanso no Castelo recupera <strong className="not-italic font-sans text-[7.3px] text-[#1A1B1E]">PV totais</strong> e libera 1 atividade de Tempo no Castelo.
+                  </div>
                 </div>
               </div>
 
-              {/* Complicações 1d8 */}
-              <div className="col-span-6 rounded-[1.5mm] p-2 bg-[#fbf8f0] border border-[#7d684f]/45 flex flex-col justify-between">
+              {/* Right Column: Complicações 1d8 */}
+              <div
+                className="col-span-6 pl-4 flex flex-col justify-between"
+                style={{ borderLeft: '0.6px solid rgba(140, 132, 120, 0.32)' }}
+              >
                 <div>
-                  <div className="font-medieval font-bold text-[9.5px] uppercase tracking-wider text-[#6c1619] mb-1">
+                  <div className="font-medieval font-bold text-[11px] tracking-[0.02em] text-[#6B151B] mb-1">
                     Complicações no Castelo (1d8 se 1d12 ≤ Atenção)
                   </div>
-                  <div className="grid grid-cols-1 gap-0.5">
+                  <div className="divide-y" style={{ borderColor: 'rgba(140,132,120,0.22)' }}>
                     {COMPLICATIONS_1D8.map((c) => (
                       <div
                         key={c.n}
-                        className="flex items-baseline gap-1.5 text-[7.6px] leading-[1.24] py-0.5 border-b border-[#7d684f]/20 last:border-0"
+                        className="flex items-baseline gap-1.5 font-book text-[8.1px] leading-[1.28] py-[2.5px]"
+                        style={{ borderColor: 'rgba(140,132,120,0.22)' }}
                       >
-                        <span className="font-medieval font-bold text-[#8f3424] w-3.5 shrink-0">
+                        <span className="font-medieval font-bold text-[9.5px] text-[#9A6728] w-3.5 shrink-0 tabular-nums">
                           {c.n}.
                         </span>
                         <span>
-                          <strong>{c.title}:</strong> {c.desc}
+                          <strong className="font-sans text-[7.6px] text-[#1A1B1E]">
+                            {c.title}:
+                          </strong>{' '}
+                          <span className="text-[#3A3B3F]">{c.desc}</span>
                         </span>
                       </div>
                     ))}
                   </div>
                 </div>
-                <div className="text-[7.2px] italic text-[#4b4135] mt-1 pt-1 border-t border-[#7d684f]/30">
-                  Antes de partir: cada PJ escolhe <strong>1 Vantagem de Preparação</strong> de uma ala ativa.
+                <div
+                  className="font-book italic text-[7.8px] text-[#52504A] mt-1.5 pt-1.5"
+                  style={{ borderTop: '0.6px solid rgba(140, 132, 120, 0.32)' }}
+                >
+                  Antes de partir: cada PJ escolhe{' '}
+                  <strong className="not-italic font-sans text-[7.4px] text-[#1A1B1E]">
+                    1 Vantagem de Preparação
+                  </strong>{' '}
+                  de uma ala ativa.
                 </div>
               </div>
             </div>
@@ -246,110 +303,157 @@ export const CastleBaseBoardSheet: React.FC<CastleBaseBoardSheetProps> = ({
             className="relative flex flex-col justify-between"
             style={{
               height: '148.5mm',
-              padding: '5mm 8.5mm 6.5mm',
-              backgroundColor: '#f9f4e4',
+              padding: '5.2mm 8.8mm 6.8mm',
+              backgroundColor: '#FBF9F4',
             }}
           >
             <div
               className="absolute pointer-events-none"
               style={{
                 inset: '3mm 5.5mm 4mm',
-                border: '1px solid rgba(156, 114, 33, 0.6)',
-                borderRadius: '2mm',
+                border: '0.8px solid rgba(176, 132, 45, 0.45)',
+                borderRadius: '1.2mm',
               }}
             />
 
             {/* Header */}
-            <div className="relative z-10 flex items-center justify-between border-b border-[#9c7221]/45 pb-1">
+            <div
+              className="relative z-10 flex items-end justify-between pb-1.5"
+              style={{ borderBottom: '0.8px solid rgba(176, 132, 45, 0.38)' }}
+            >
               <div>
-                <div className="font-sans uppercase tracking-[0.18em] text-[7.4px] text-[#9c7221] font-bold">
+                <div className="font-sans uppercase tracking-[0.18em] text-[7px] text-[#8A5A14] font-bold">
                   Conhecimento · Consulta de Tarot (22 Arcanos Maiores · Push Your Luck)
                 </div>
-                <h2 className="font-medieval text-[16.5px] font-bold text-[#4d350b] leading-tight">
+                <h2 className="font-medieval text-[19px] font-bold text-[#231C10] leading-[1.08] mt-0.5">
                   A Biblioteca Infinita — Cola Rápida do Tarot
                 </h2>
               </div>
-              <div className="text-right font-book italic text-[9.5px] text-[#5c410d]">
-                "Saber tudo é perder tudo."
+              <div className="text-right font-book italic text-[9.5px] text-[#6B501B]">
+                &ldquo;Saber tudo é perder tudo.&rdquo;
               </div>
             </div>
 
             {/* Bruxaria Limit + Escalada de Preço */}
-            <div className="relative z-10 mt-1.5 grid grid-cols-12 gap-2">
-              <div className="col-span-5 rounded-[1.2mm] px-2 py-1.5 bg-[#4d350b] text-[#fcf5de]">
-                <div className="font-sans font-bold text-[7.5px] uppercase tracking-wider text-[#fae29c]">
+            <div className="relative z-10 mt-2 grid grid-cols-12 gap-2.5">
+              <div className="col-span-5 rounded-[0.8mm] px-2.5 py-2 bg-[#231C10] text-[#F9E6B3]">
+                <div className="font-sans font-bold text-[7px] uppercase tracking-[0.12em] text-[#DEB048]">
                   Limite de Cartas por Passo de Bruxaria
                 </div>
-                <div className="flex items-center justify-between mt-1 text-[8px] font-semibold">
-                  <span>d4: <strong>1</strong></span>
-                  <span>d6: <strong>2</strong></span>
-                  <span>d8: <strong>3</strong></span>
-                  <span>d10: <strong>4</strong></span>
-                  <span>d12: <strong>5</strong></span>
-                  <span className="text-[#fae29c]">d20: <strong>6*</strong></span>
+                <div className="flex items-center justify-between mt-1.5 text-[8.2px] font-medium tabular-nums">
+                  <span>d4: <strong className="text-white">1</strong></span>
+                  <span>d6: <strong className="text-white">2</strong></span>
+                  <span>d8: <strong className="text-white">3</strong></span>
+                  <span>d10: <strong className="text-white">4</strong></span>
+                  <span>d12: <strong className="text-white">5</strong></span>
+                  <span className="text-[#FBE5A4]">d20: <strong>6*</strong></span>
                 </div>
-                <div className="text-[7px] font-medium opacity-90 mt-0.5 leading-tight">
+                <div className="font-sans text-[6.9px] text-[#E5D4A8] mt-1 leading-tight">
                   Vire 1 carta por vez → <strong>Parar e sair</strong> ou <strong>Ir mais fundo</strong>.
                 </div>
               </div>
 
-              <div className="col-span-7 rounded-[1.2mm] px-2 py-1.5 bg-[#f4dfda] border border-[#8f2428]/45 text-[#4a1114]">
-                <div className="font-sans font-bold text-[7.5px] uppercase tracking-wider text-[#6c1619]">
+              <div
+                className="col-span-7 px-2.5 py-2 bg-[#FCF6F5] text-[#2A1416]"
+                style={{
+                  borderLeft: '2.5px solid #8E2428',
+                  borderTop: '0.6px solid rgba(142, 36, 40, 0.22)',
+                  borderRight: '0.6px solid rgba(142, 36, 40, 0.22)',
+                  borderBottom: '0.6px solid rgba(142, 36, 40, 0.22)',
+                }}
+              >
+                <div className="font-sans font-bold text-[7.1px] uppercase tracking-[0.1em] text-[#6B151B]">
                   Escalada de Preço (Cartas de Perda na mesma visita)
                 </div>
-                <div className="text-[7.3px] leading-[1.25] mt-0.5 space-y-0.5">
+                <div className="font-book text-[7.7px] leading-[1.28] mt-0.5 space-y-0.5">
                   <div>
-                    <strong>1ª perda:</strong> –<code>1d4 PD</code> <em>ou</em> esquece 1 detalhe recente na cena/dia.
+                    <strong className="font-sans text-[7.2px]">1ª perda:</strong> –<code>1d4 PD</code> <em>ou</em> esquece 1 detalhe recente na cena/dia.
                   </div>
                   <div>
-                    <strong>2ª perda:</strong> –<code>1d6 PD</code> <strong>+</strong> marca forte (esquece lembrança / tempo passa / livro escreve verdade).
+                    <strong className="font-sans text-[7.2px]">2ª perda:</strong> –<code>1d6 PD</code> <strong>+</strong> marca forte (esquece lembrança / tempo passa / livro escreve verdade).
                   </div>
                   <div>
-                    <strong>3ª+ perda:</strong> <code>Disciplina DT 10</code> ou –<code>2d4 PD</code> + consequência duradoura / avanço de contagem.
+                    <strong className="font-sans text-[7.2px]">3ª+ perda:</strong> <code>Disciplina DT 10</code> ou –<code>2d4 PD</code> + consequência duradoura / avanço de contagem.
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* 22 Major Arcana 3-column grid */}
-            <div className="relative z-10 mt-1.5 grid grid-cols-3 gap-2 flex-1 min-h-0">
+            {/* 22 Major Arcana 3-column architectural white cards with 2.5px top rule */}
+            <div className="relative z-10 mt-2 grid grid-cols-3 gap-2.5 flex-1 min-h-0">
               {/* Luz / Guia (7) */}
-              <div className="rounded-[1.2mm] p-1.5 bg-[#fffdf7] border border-[#9c7221]/50 flex flex-col">
-                <div className="font-sans font-bold text-[7.6px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#f2e3bc] text-[#4d350b] mb-1">
+              <div
+                className="p-2 bg-[#FFFFFF] flex flex-col"
+                style={{
+                  borderTop: '2.5px solid #A67518',
+                  borderLeft: '0.6px solid #E2DDD4',
+                  borderRight: '0.6px solid #E2DDD4',
+                  borderBottom: '0.6px solid #E2DDD4',
+                }}
+              >
+                <div
+                  className="font-sans font-bold text-[7.2px] uppercase tracking-[0.1em] text-[#8A5A14] pb-1 mb-1.5"
+                  style={{ borderBottom: '0.6px solid #EAE5DC' }}
+                >
                   Luz / Guia ({luz.length}) · Sem Preço
                 </div>
-                <div className="space-y-0.5 flex-1">
+                <div className="space-y-1 flex-1">
                   {luz.map((a) => (
-                    <div key={a.nome} className="text-[7.2px] leading-[1.22]">
-                      <strong className="text-[#4d350b]">{a.nome}:</strong> {a.foco}
+                    <div key={a.nome} className="font-book text-[7.6px] leading-[1.24] text-[#2A2B2E]">
+                      <strong className="font-sans text-[7.2px] text-[#231C10]">{a.nome}:</strong>{' '}
+                      {a.foco}
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Ambíguas / Enigma (9) */}
-              <div className="rounded-[1.2mm] p-1.5 bg-[#fffdf7] border border-[#7d684f]/50 flex flex-col">
-                <div className="font-sans font-bold text-[7.6px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#e8dec8] text-[#3c3127] mb-1">
+              <div
+                className="p-2 bg-[#FFFFFF] flex flex-col"
+                style={{
+                  borderTop: '2.5px solid #54534E',
+                  borderLeft: '0.6px solid #E2DDD4',
+                  borderRight: '0.6px solid #E2DDD4',
+                  borderBottom: '0.6px solid #E2DDD4',
+                }}
+              >
+                <div
+                  className="font-sans font-bold text-[7.2px] uppercase tracking-[0.1em] text-[#3A3935] pb-1 mb-1.5"
+                  style={{ borderBottom: '0.6px solid #EAE5DC' }}
+                >
                   Ambíguas / Enigma ({ambiguas.length}) · Parcial
                 </div>
                 <div className="space-y-0.5 flex-1">
                   {ambiguas.map((a) => (
-                    <div key={a.nome} className="text-[7px] leading-[1.18]">
-                      <strong className="text-[#3c3127]">{a.nome}:</strong> {a.foco}
+                    <div key={a.nome} className="font-book text-[7.3px] leading-[1.2] text-[#2A2B2E]">
+                      <strong className="font-sans text-[7px] text-[#1A1B1E]">{a.nome}:</strong>{' '}
+                      {a.foco}
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Preço / Perda (6) */}
-              <div className="rounded-[1.2mm] p-1.5 bg-[#fff9f8] border border-[#8f2428]/50 flex flex-col">
-                <div className="font-sans font-bold text-[7.6px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#f4d9d5] text-[#6c1619] mb-1">
-                  Preço / Perda ({perda.length}) · Escalada!
+              <div
+                className="p-2 bg-[#FFFFFF] flex flex-col"
+                style={{
+                  borderTop: '2.5px solid #8E2428',
+                  borderLeft: '0.6px solid #E2DDD4',
+                  borderRight: '0.6px solid #E2DDD4',
+                  borderBottom: '0.6px solid #E2DDD4',
+                }}
+              >
+                <div
+                  className="font-sans font-bold text-[7.2px] uppercase tracking-[0.1em] text-[#6B151B] pb-1 mb-1.5"
+                  style={{ borderBottom: '0.6px solid #EAE5DC' }}
+                >
+                  Preço / Perda ({perda.length}) · Escalada
                 </div>
-                <div className="space-y-0.5 flex-1">
+                <div className="space-y-1 flex-1">
                   {perda.map((a) => (
-                    <div key={a.nome} className="text-[7.2px] leading-[1.22]">
-                      <strong className="text-[#6c1619]">{a.nome}:</strong> {a.foco}
+                    <div key={a.nome} className="font-book text-[7.6px] leading-[1.24] text-[#2A2B2E]">
+                      <strong className="font-sans text-[7.2px] text-[#6B151B]">{a.nome}:</strong>{' '}
+                      {a.foco}
                     </div>
                   ))}
                 </div>

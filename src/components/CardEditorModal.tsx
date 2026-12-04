@@ -236,16 +236,16 @@ export const CardEditorModal: React.FC<CardEditorModalProps> = ({
       >
         {/* Header */}
         <div
-          className="flex items-center justify-between px-5 py-3.5 border-b"
+          className="flex items-center justify-between px-6 py-4 border-b"
           style={{
             borderColor: 'var(--ui-divider)',
-            background: 'var(--ui-surface-subtle)',
+            background: 'transparent',
           }}
         >
           <div>
             <h2
               id="card-editor-title"
-              className="font-medieval font-bold text-base leading-tight"
+              className="font-medieval font-bold text-xl leading-tight"
             >
               {initialCard ? 'Editar Carta' : 'Criar Nova Carta'}
             </h2>
@@ -258,11 +258,7 @@ export const CardEditorModal: React.FC<CardEditorModalProps> = ({
             <button
               type="button"
               onClick={handleCopyMarkdown}
-              className="ui-btn-ghost flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border"
-              style={{
-                borderColor: 'var(--ui-border)',
-                background: 'var(--ui-surface-strong)',
-              }}
+              className="ui-btn-secondary flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold"
             >
               {copied ? (
                 <Check size={14} className="text-emerald-500" />
@@ -276,6 +272,7 @@ export const CardEditorModal: React.FC<CardEditorModalProps> = ({
               onClick={onClose}
               aria-label="Fechar editor (Esc)"
               className="ui-btn-ghost p-1.5 rounded-lg"
+              style={{ color: 'var(--ui-muted)' }}
             >
               <X size={18} />
             </button>
@@ -284,7 +281,7 @@ export const CardEditorModal: React.FC<CardEditorModalProps> = ({
 
         <form
           onSubmit={handleSubmit}
-          className="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-5 p-5"
+          className="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-6 px-6 py-5"
         >
           {/* Left Form */}
           <div className="md:col-span-7 space-y-3 text-xs">
@@ -397,20 +394,31 @@ export const CardEditorModal: React.FC<CardEditorModalProps> = ({
                       aria-label={ICON_LABELS_PT[ic] ?? ic}
                       aria-pressed={selected}
                       onClick={() => setIcone(ic)}
-                      className="h-7 rounded-md flex items-center justify-center transition-colors"
+                      className="h-6.5 py-1 rounded-md flex items-center justify-center transition-colors ui-btn-ghost"
                       style={{
-                        background: selected ? 'var(--ui-accent)' : 'transparent',
-                        color: selected ? 'var(--ui-accent-text)' : 'var(--ui-text)',
+                        background: selected ? 'var(--ui-accent-soft)' : 'transparent',
+                        color: selected ? 'var(--ui-accent)' : 'var(--ui-muted)',
+                        border: selected
+                          ? '1px solid var(--ui-accent)'
+                          : '1px solid transparent',
                       }}
                     >
-                      <CardIcon name={ic} size={14} strokeWidth={2.1} />
+                      <CardIcon name={ic} size={13.5} strokeWidth={2} />
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div
+              className={`grid gap-2.5 ${
+                tipo === 'condicao'
+                  ? 'grid-cols-3'
+                  : tipo === 'item' || tipo === 'ritual'
+                    ? 'grid-cols-2'
+                    : 'grid-cols-1'
+              }`}
+            >
               <label className="block">
                 <span className="font-semibold" style={{ color: 'var(--ui-muted)' }}>
                   {tipo === 'ritual' ? 'Custo (PD)' : 'Custo / Uso'}
@@ -489,8 +497,8 @@ export const CardEditorModal: React.FC<CardEditorModalProps> = ({
             </div>
 
             {tipo === 'ritual' && (
-              <div className="grid grid-cols-4 gap-2">
-                <label className="block">
+              <div className="grid grid-cols-12 gap-2.5">
+                <label className="block col-span-2">
                   <span className="font-semibold" style={{ color: 'var(--ui-muted)' }}>
                     DT
                   </span>
@@ -501,7 +509,7 @@ export const CardEditorModal: React.FC<CardEditorModalProps> = ({
                     className="ui-input mt-1 w-full rounded-lg px-2 py-1.5 text-xs"
                   />
                 </label>
-                <label className="block">
+                <label className="block col-span-4">
                   <span className="font-semibold" style={{ color: 'var(--ui-muted)' }}>
                     Execução
                   </span>
@@ -509,10 +517,10 @@ export const CardEditorModal: React.FC<CardEditorModalProps> = ({
                     type="text"
                     value={execucao}
                     onChange={(e) => setExecucao(e.target.value)}
-                    className="ui-input mt-1 w-full rounded-lg px-2 py-1.5 text-xs"
+                    className="ui-input mt-1 w-full rounded-lg px-2.5 py-1.5 text-xs"
                   />
                 </label>
-                <label className="block">
+                <label className="block col-span-3">
                   <span className="font-semibold" style={{ color: 'var(--ui-muted)' }}>
                     Alcance
                   </span>
@@ -520,10 +528,10 @@ export const CardEditorModal: React.FC<CardEditorModalProps> = ({
                     type="text"
                     value={alcance}
                     onChange={(e) => setAlcance(e.target.value)}
-                    className="ui-input mt-1 w-full rounded-lg px-2 py-1.5 text-xs"
+                    className="ui-input mt-1 w-full rounded-lg px-2.5 py-1.5 text-xs"
                   />
                 </label>
-                <label className="block">
+                <label className="block col-span-3">
                   <span className="font-semibold" style={{ color: 'var(--ui-muted)' }}>
                     Duração
                   </span>
@@ -531,7 +539,7 @@ export const CardEditorModal: React.FC<CardEditorModalProps> = ({
                     type="text"
                     value={duracao}
                     onChange={(e) => setDuracao(e.target.value)}
-                    className="ui-input mt-1 w-full rounded-lg px-2 py-1.5 text-xs"
+                    className="ui-input mt-1 w-full rounded-lg px-2.5 py-1.5 text-xs"
                   />
                 </label>
               </div>
@@ -756,8 +764,8 @@ export const CardEditorModal: React.FC<CardEditorModalProps> = ({
 
           {/* Footer Submit */}
           <div
-            className="md:col-span-12 flex items-center justify-end gap-2 pt-3 border-t"
-            style={{ borderColor: 'var(--ui-divider)' }}
+            className="md:col-span-12 flex items-center justify-end gap-2 pt-4 border-t"
+            style={{ borderColor: 'var(--ui-divider)', background: 'transparent' }}
           >
             <button
               type="button"
@@ -768,7 +776,7 @@ export const CardEditorModal: React.FC<CardEditorModalProps> = ({
             </button>
             <button
               type="submit"
-              className="ui-btn-accent px-5 py-2 rounded-lg text-xs font-bold shadow-sm"
+              className="ui-btn-accent px-5 py-2 rounded-lg text-xs font-semibold shadow-sm"
             >
               Salvar Carta no Baralho
             </button>

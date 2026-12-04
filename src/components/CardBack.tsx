@@ -25,25 +25,30 @@ export const CardBack: React.FC<CardBackProps> = ({ card, customRitualBacks }) =
     return (
       <div
         className="w-full h-full relative flex flex-col items-center justify-center overflow-hidden select-none"
-        style={{ backgroundColor: '#241c16', color: '#e6d5b8' }}
+        style={{ backgroundColor: '#141518', color: '#EFE0C0' }}
       >
         <div
-          className="absolute inset-[2.2mm] border rounded-[1mm]"
-          style={{ borderColor: 'rgba(201, 168, 112, 0.5)' }}
+          className="absolute inset-[2.2mm] rounded-[0.8mm] pointer-events-none"
+          style={{ border: '0.6px solid rgba(201, 162, 99, 0.55)' }}
         />
         <div
-          className="w-[14mm] h-[14mm] rounded-full flex items-center justify-center shadow-inner mb-2"
+          className="absolute inset-[3.4mm] rounded-[0.5mm] pointer-events-none"
+          style={{ border: '0.5px solid rgba(201, 162, 99, 0.28)' }}
+        />
+        <div
+          className="w-[13.5mm] h-[13.5mm] rounded-full flex items-center justify-center mb-2"
           style={{
-            backgroundColor: '#8c231e',
-            border: '1.5px solid #d4948a',
+            backgroundColor: '#7A1C21',
+            border: '1.2px solid #C9A263',
+            boxShadow: 'inset 0 1px 4px rgba(0,0,0,0.45)',
           }}
         >
-          <span className="font-medieval font-bold text-[14px] text-[#fbeee8]">V</span>
+          <span className="font-medieval font-bold text-[15px] text-[#FDF7F6]">V</span>
         </div>
-        <div className="font-medieval text-[8.5px] tracking-[0.18em] uppercase text-[#e8d2a6]">
+        <div className="font-medieval font-bold text-[9.5px] tracking-[0.2em] uppercase text-[#EFE0C0]">
           Boato Secreto
         </div>
-        <div className="font-sans font-medium text-[7.2px] opacity-85 mt-0.5 text-center px-2">
+        <div className="font-book italic text-[7.5px] text-[#C9A263] opacity-85 mt-0.5 text-center px-2">
           Vosges · Século XIII
         </div>
       </div>
@@ -59,44 +64,53 @@ export const CardBack: React.FC<CardBackProps> = ({ card, customRitualBacks }) =
     );
   }
 
-  // Items & Conditions: sleek medieval heraldic back in element palette (bleed-safe dark ground)
+  // Items & Conditions: refined medieval heraldic back in element palette (bleed-safe dark ground)
   return (
     <div
       className="w-full h-full relative flex flex-col items-center justify-center overflow-hidden select-none"
       style={{ backgroundColor: palette.backBg, color: palette.backHighlight }}
     >
+      {/* Clean double solid hairlines */}
       <div
-        className="absolute inset-[3mm] border rounded-[1.5mm]"
-        style={{ borderColor: `${palette.backLine}77` }}
+        className="absolute inset-[3mm] rounded-[0.8mm] pointer-events-none"
+        style={{ border: `0.6px solid ${palette.backLine}73` }}
       />
       <div
-        className="absolute inset-[4.6mm] border border-dashed rounded-[1mm]"
-        style={{ borderColor: `${palette.backLine}44` }}
+        className="absolute inset-[4.4mm] rounded-[0.5mm] pointer-events-none"
+        style={{ border: `0.5px solid ${palette.backLine}45` }}
       />
       <svg
-        width="46"
-        height="46"
+        width="44"
+        height="44"
         viewBox="0 0 64 64"
         fill="none"
         className="mb-2 opacity-90"
       >
-        <polygon
-          points="32,4 40,24 60,32 40,40 32,60 24,40 4,32 24,24"
+        <circle
+          cx="32"
+          cy="32"
+          r="24"
           stroke={palette.backLine}
-          strokeWidth="1.6"
-          fill={`${palette.backLine}22`}
+          strokeWidth="0.8"
+          strokeOpacity="0.45"
         />
-        <circle cx="32" cy="32" r="9" stroke={palette.backHighlight} strokeWidth="1.4" />
-        <circle cx="32" cy="32" r="3" fill={palette.backHighlight} />
+        <polygon
+          points="32,6 38,26 58,32 38,38 32,58 26,38 6,32 26,26"
+          stroke={palette.backLine}
+          strokeWidth="1.2"
+          fill={`${palette.backLine}1C`}
+        />
+        <circle cx="32" cy="32" r="7.5" stroke={palette.backHighlight} strokeWidth="1.1" />
+        <circle cx="32" cy="32" r="2.2" fill={palette.backHighlight} />
       </svg>
       <div
-        className="font-medieval font-bold uppercase tracking-[0.22em] text-[8.5px]"
+        className="font-medieval font-bold uppercase tracking-[0.22em] text-[9.5px]"
         style={{ color: palette.backHighlight }}
       >
         {card.tipo === 'condicao' ? 'Estado de Mesa' : 'França Medieval'}
       </div>
       <div
-        className="font-book italic text-[7.5px] mt-0.5 opacity-75"
+        className="font-book italic text-[8px] mt-0.5 opacity-80"
         style={{ color: palette.backLine }}
       >
         {palette.label} · OP2

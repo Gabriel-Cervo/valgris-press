@@ -8,13 +8,13 @@ Idealizado originalmente para a campanha *França Medieval (Vosges do Norte, Sé
 
 ## Prints do funcionamento
 
-### Estúdio em Dark Mode (*Floresta & Tinta Escura*) — Itens & Consumíveis (Poker 3×3)
-A folha A4 permanece sempre em papel fiel à impressão sobre uma mesa escura de estúdio. A barra lateral traz busca instantânea, seleção em lote (`Shift+Clique`) e criação/importação de cartas, enquanto a HUD flutuante controla zoom, ajuste automático (*Fit*), frente/verso e recolhimento da sidebar.
+### Estúdio em Dark Mode (*Estúdio Obsidiana*) — Itens & Consumíveis (Poker 3×3)
+A folha A4 permanece sempre em papel algodão luminoso fiel à impressão sobre uma mesa silenciosa em obsidiana. A barra lateral traz busca instantânea, seleção em lote (`Shift+Clique`) com ações sob demanda (*hover*) e criação/importação de cartas, enquanto a HUD flutuante controla zoom, ajuste automático (*Fit*), frente/verso e recolhimento da sidebar.
 
 ![Estúdio em Dark Mode — Baralho de Itens Poker 3×3](./docs/screenshots/studio-dark-itens.png)
 
-### Light Mode (*Cartografia Clara*) — Rituais em Gutter Fold com Versos SVG Elementais
-Alternador Claro/Escuro no canto superior direito (mesma identidade visual irmã do *Hexcrawl 3D*). No modo **Gutter Fold (Sanfona)**, cada ritual sai pareado lado a lado com seu verso SVG autoral simétrico por elemento (*Sangue, Morte, Conhecimento, Energia e Medo*), com faixa compacta no topo para personalizar qualquer elemento com PNG/JPG próprio.
+### Light Mode (*Papel Alabastro*) — Rituais em Gutter Fold com Versos SVG Elementais
+Alternador Claro/Escuro no canto superior direito entre **Estúdio Obsidiana** e **Papel Alabastro**. No modo **Gutter Fold (Sanfona)**, cada ritual sai pareado lado a lado com seu verso SVG autoral simétrico por elemento (*Sangue, Morte, Conhecimento, Energia e Medo*), com faixa compacta no topo para personalizar qualquer elemento com PNG/JPG próprio.
 
 ![Light Mode — Rituais em Gutter Fold com Versos SVG Elementais](./docs/screenshots/studio-light-rituais-gutter.png)
 
@@ -53,7 +53,7 @@ Editor visual com prévia em tamanho físico real (`Poker`, `Tarot` ou `Mini Eur
   - **Gutter Fold (Sanfona):** frente e verso pareados lado a lado com linha tracejada de dobra central — zero problema de alinhamento de impressora!
   - **Duplex (Espelhado):** gera folha de frente + folha de verso espelhada horizontalmente linha por linha para impressão frente e verso (*Borda Longa*).
 - **Motor de corte & preflight:** marcas de corte SVG com **duplo contraste** (halo claro + traço escuro, visíveis sobre margens brancas ou sangrias escuras), sangria opcional `+3 mm`, aviso de preflight para Mini Euro 4×4 com sangria e checklist rápido de pré-impressão no topo.
-- **2 temas de interface alternáveis:** *Floresta & Tinta Escura* (padrão) e *Cartografia Clara*, persistidos em `localStorage`, mantendo as folhas A4 sempre no papel claro real.
+- **2 temas de interface alternáveis:** *Estúdio Obsidiana* (Dark, padrão) e *Papel Alabastro* (Light), persistidos em `localStorage`, mantendo as folhas A4 sempre no papel claro real.
 - **Produtividade de estúdio:** clique direto em qualquer carta na folha A4 para editar, seleção em lote por linha inteira + `Shift+Clique`, desfazer exclusão (`5 s`), exportação/importação JSON e atalhos de teclado (`1–5` abas, `/` buscar, `N` nova carta, `+`/`-`/`0` zoom/Fit, `?` atalhos, `Esc` fechar modal).
 
 ---
@@ -61,7 +61,7 @@ Editor visual com prévia em tamanho físico real (`Poker`, `Tarot` ou `Mini Eur
 ## Stack técnica
 
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons
-- **Tipografia editorial:** `Cinzel` (títulos medievais), `Crimson Pro` (corpo legível em impressão) e `Inter` (rótulos e UI)
+- **Tipografia editorial:** `Cormorant Garamond` (títulos editoriais e folhas A4), `Newsreader` (corpo legível em impressão) e `Plus Jakarta Sans` (rótulos e interface)
 - **Motor de impressão:** CSS `@page` + `@media print` em milímetros exatos (`mm`), SVG vetorial para marcas de corte e versos elementais
 - **Sincronização Obsidian:** `tsx` (`scripts/sync-vault.ts`) varrendo notas `.md` e blocos ```` ```card ```` do vault
 - **Testes:** Vitest (parser ```` ```card ````, paginação A4 / espelhamento Duplex / Gutter Fold e integridade do baralho sincronizado)

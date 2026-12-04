@@ -9,30 +9,28 @@ interface CardFaceProps {
   displaySize?: CardSize;
 }
 
-const CornerFlourish: React.FC<{ color: string; size?: number }> = ({
+const CornerTick: React.FC<{ color: string; size?: number }> = ({
   color,
-  size = 14,
+  size = 7,
 }) => (
   <svg
     width={size}
     height={size}
-    viewBox="0 0 16 16"
+    viewBox="0 0 10 10"
     fill="none"
-    className="pointer-events-none"
+    className="pointer-events-none block"
   >
     <path
-      d="M1 15V4C1 2.34 2.34 1 4 1H15"
+      d="M1 8.5V1H8.5"
       stroke={color}
-      strokeWidth="1.2"
-      strokeOpacity="0.65"
+      strokeWidth="1.25"
+      strokeOpacity="0.75"
     />
-    <path
-      d="M4 10V5.5C4 4.67 4.67 4 5.5 4H10"
-      stroke={color}
-      strokeWidth="0.9"
-      strokeOpacity="0.45"
+    <polygon
+      points="3.5,2.2 4.8,3.5 3.5,4.8 2.2,3.5"
+      fill={color}
+      fillOpacity="0.65"
     />
-    <circle cx="4" cy="4" r="1.1" fill={color} fillOpacity="0.6" />
   </svg>
 );
 
@@ -42,117 +40,118 @@ export const CardFace: React.FC<CardFaceProps> = ({ card, displaySize }) => {
   const isMini = size === 'mini';
   const isTarot = size === 'tarot';
 
-  // Safe internal print margins (Mini >= 2.8mm, Poker >= 3.4mm, Tarot >= 4.2mm)
-  const pad = isMini ? '2.8mm' : isTarot ? '4.2mm' : '3.4mm';
-  const frameInset = isMini ? '1.8mm' : isTarot ? '2.4mm' : '2.1mm';
-  const cornerInset = isMini ? '2mm' : isTarot ? '2.6mm' : '2.2mm';
+  // Safe internal print margins (Mini >= 2.9mm, Poker >= 3.6mm, Tarot >= 4.4mm)
+  const pad = isMini ? '2.9mm' : isTarot ? '4.4mm' : '3.6mm';
+  const frameInset = isMini ? '1.7mm' : isTarot ? '2.4mm' : '2.0mm';
+  const tickInset = isMini ? '1.2mm' : isTarot ? '1.8mm' : '1.45mm';
 
-  const isLongTitle = card.titulo.length > 15;
+  const isLongTitle = card.titulo.length > 16;
   const titleClass = isMini
     ? isLongTitle
-      ? 'text-[9px] leading-[1.12]'
-      : 'text-[9.8px] leading-[1.14]'
+      ? 'text-[10.5px] leading-[1.08]'
+      : 'text-[11.5px] leading-[1.08]'
     : isTarot
       ? isLongTitle
-        ? 'text-[12px] leading-[1.14]'
-        : 'text-[13.8px] leading-[1.15]'
+        ? 'text-[14.5px] leading-[1.08]'
+        : 'text-[16.5px] leading-[1.08]'
       : isLongTitle
-        ? 'text-[10.2px] leading-[1.12]'
-        : 'text-[11.6px] leading-[1.14]';
+        ? 'text-[12px] leading-[1.08]'
+        : 'text-[13.5px] leading-[1.08]';
 
-  // Print-legible body typography floor with gentle auto-scale only for unusually dense cards
+  // Print-legible editorial Newsreader body typography floor
   const effectLen = (card.efeito ?? '').length + (card.flavor ? 40 : 0);
   const bodyClass = isMini
     ? effectLen > 180
-      ? 'text-[7.6px] leading-[1.24]'
-      : 'text-[8.2px] leading-[1.28]'
+      ? 'text-[7.7px] leading-[1.26]'
+      : 'text-[8.3px] leading-[1.28]'
     : isTarot
       ? effectLen > 290
-        ? 'text-[9.8px] leading-[1.32]'
-        : 'text-[10.8px] leading-[1.36]'
+        ? 'text-[9.8px] leading-[1.33]'
+        : 'text-[10.6px] leading-[1.36]'
       : effectLen > 245
         ? 'text-[8.8px] leading-[1.28]'
-        : 'text-[9.6px] leading-[1.33]';
+        : 'text-[9.5px] leading-[1.32]';
 
   return (
     <div
       className="w-full h-full relative flex flex-col justify-between overflow-hidden select-none"
       style={{
         backgroundColor: palette.paperBg,
-        color: '#1e1914',
+        color: '#1A1B1E',
         padding: pad,
       }}
     >
-      {/* Subtle inner parchment frame safely >= 2mm from trim edge */}
+      {/* Precision outer hairline frame safely inset from trim */}
       <div
         className="absolute pointer-events-none"
         style={{
           inset: frameInset,
-          border: `0.9px solid ${palette.border}`,
-          borderRadius: '1.5mm',
-          opacity: 0.7,
+          border: `0.75px solid ${palette.border}80`,
+          borderRadius: '0.8mm',
         }}
       />
-      {/* Corner ornaments */}
-      <div className="absolute" style={{ top: cornerInset, left: cornerInset }}>
-        <CornerFlourish color={palette.border} size={isMini ? 9 : 12} />
+
+      {/* Subtle architectural corner ticks outside the inner content area */}
+      <div className="absolute" style={{ top: tickInset, left: tickInset }}>
+        <CornerTick color={palette.border} size={isMini ? 6 : 7.5} />
       </div>
       <div
         className="absolute scale-x-[-1]"
-        style={{ top: cornerInset, right: cornerInset }}
+        style={{ top: tickInset, right: tickInset }}
       >
-        <CornerFlourish color={palette.border} size={isMini ? 9 : 12} />
+        <CornerTick color={palette.border} size={isMini ? 6 : 7.5} />
       </div>
       <div
         className="absolute scale-y-[-1]"
-        style={{ bottom: cornerInset, left: cornerInset }}
+        style={{ bottom: tickInset, left: tickInset }}
       >
-        <CornerFlourish color={palette.border} size={isMini ? 9 : 12} />
+        <CornerTick color={palette.border} size={isMini ? 6 : 7.5} />
       </div>
       <div
         className="absolute scale-[-1]"
-        style={{ bottom: cornerInset, right: cornerInset }}
+        style={{ bottom: tickInset, right: tickInset }}
       >
-        <CornerFlourish color={palette.border} size={isMini ? 9 : 12} />
+        <CornerTick color={palette.border} size={isMini ? 6 : 7.5} />
       </div>
 
-      {/* HEADER BAND */}
+      {/* ARCHITECTURAL HEADER BAND */}
       <div className="relative z-10">
         <div
-          className="rounded-[1.2mm] flex items-center justify-between gap-1.5"
+          className="rounded-[0.6mm] flex items-center justify-between gap-1.5"
           style={{
             backgroundColor: palette.headerBg,
             color: palette.headerText,
-            padding: isMini ? '1.3mm 1.8mm' : '1.8mm 2.3mm',
+            borderBottom: `1.5px solid ${palette.accent}`,
+            padding: isMini ? '1.3mm 1.8mm' : isTarot ? '2mm 2.5mm' : '1.7mm 2.2mm',
           }}
         >
           <div className="flex items-center gap-1.5 min-w-0">
             <div
               className="shrink-0 rounded-full flex items-center justify-center"
               style={{
-                width: isMini ? '4.4mm' : isTarot ? '6.4mm' : '5.2mm',
-                height: isMini ? '4.4mm' : isTarot ? '6.4mm' : '5.2mm',
-                backgroundColor: 'rgba(255,255,255,0.14)',
-                border: '0.6px solid rgba(255,255,255,0.28)',
+                width: isMini ? '4.2mm' : isTarot ? '6.2mm' : '5mm',
+                height: isMini ? '4.2mm' : isTarot ? '6.2mm' : '5mm',
+                backgroundColor: 'rgba(255,255,255,0.08)',
+                border: '0.6px solid rgba(255,255,255,0.24)',
               }}
             >
               <CardIcon
                 name={card.icone}
-                size={isMini ? 9.5 : isTarot ? 13.5 : 11}
+                size={isMini ? 9 : isTarot ? 13 : 10.5}
                 color={palette.headerText}
-                strokeWidth={2.1}
+                strokeWidth={1.9}
               />
             </div>
             <div className="min-w-0 flex-1">
               <div
-                className={`font-medieval font-bold tracking-[0.015em] line-clamp-2 ${titleClass}`}
+                className={`font-medieval font-bold tracking-[0.01em] line-clamp-2 ${titleClass}`}
               >
                 {card.titulo}
               </div>
               {card.subtitulo && (
                 <div
-                  className="truncate opacity-85 font-sans font-medium mt-0.5"
-                  style={{ fontSize: isMini ? '7px' : isTarot ? '8.2px' : '7.4px' }}
+                  className="truncate opacity-80 font-sans font-medium mt-0.5"
+                  style={{ fontSize: isMini ? '6.7px' : isTarot ? '7.8px' : '7.1px' }}
                 >
                   {card.subtitulo}
                 </div>
@@ -161,13 +160,14 @@ export const CardFace: React.FC<CardFaceProps> = ({ card, displaySize }) => {
           </div>
 
           {/* Right header badge */}
-          <div className="shrink-0 flex flex-col items-end gap-0.5">
+          <div className="shrink-0 flex flex-col items-end">
             {card.tipo === 'ritual' && card.circulo && (
               <span
-                className="font-sans font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[2px]"
+                className="font-sans font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-[2px]"
                 style={{
-                  fontSize: isMini ? '7px' : '7.5px',
-                  backgroundColor: 'rgba(255,255,255,0.2)',
+                  fontSize: '6.8px',
+                  backgroundColor: 'rgba(255,255,255,0.10)',
+                  border: '0.5px solid rgba(255,255,255,0.25)',
                 }}
               >
                 {card.circulo}
@@ -177,9 +177,12 @@ export const CardFace: React.FC<CardFaceProps> = ({ card, displaySize }) => {
               <span
                 className="font-sans font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[2px]"
                 style={{
-                  fontSize: '7.5px',
-                  backgroundColor: card.ativa ? '#c9953c' : 'rgba(255,255,255,0.18)',
-                  color: card.ativa ? '#1a1308' : palette.headerText,
+                  fontSize: '6.8px',
+                  backgroundColor: card.ativa ? '#D4A559' : 'rgba(255,255,255,0.10)',
+                  color: card.ativa ? '#111215' : palette.headerText,
+                  border: card.ativa
+                    ? '0.5px solid #E0B56E'
+                    : '0.5px solid rgba(255,255,255,0.25)',
                 }}
               >
                 {card.ativa ? 'Ativa' : 'Ruínas'}
@@ -187,10 +190,11 @@ export const CardFace: React.FC<CardFaceProps> = ({ card, displaySize }) => {
             )}
             {card.tipo === 'condicao' && card.codigo && (
               <span
-                className="font-sans font-bold px-1.5 py-0.5 rounded-[2px]"
+                className="font-sans font-semibold px-1.5 py-0.5 rounded-[2px] tabular-nums"
                 style={{
-                  fontSize: isMini ? '7px' : '7.4px',
-                  backgroundColor: 'rgba(255,255,255,0.2)',
+                  fontSize: '6.8px',
+                  backgroundColor: 'rgba(255,255,255,0.10)',
+                  border: '0.5px solid rgba(255,255,255,0.25)',
                 }}
               >
                 {card.codigo}
@@ -200,8 +204,9 @@ export const CardFace: React.FC<CardFaceProps> = ({ card, displaySize }) => {
               <span
                 className="font-sans font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-[2px]"
                 style={{
-                  fontSize: '7px',
-                  backgroundColor: 'rgba(255,255,255,0.18)',
+                  fontSize: '6.8px',
+                  backgroundColor: 'rgba(255,255,255,0.10)',
+                  border: '0.5px solid rgba(255,255,255,0.25)',
                 }}
               >
                 {palette.label}
@@ -210,72 +215,103 @@ export const CardFace: React.FC<CardFaceProps> = ({ card, displaySize }) => {
           </div>
         </div>
 
-        {/* SUB-META STRIP (RITUAL) */}
+        {/* EDITORIAL HAIRLINE META STRIP (RITUAL — NO STACKED BOXES) */}
         {card.tipo === 'ritual' && (
-          <div
-            className="mt-1.5 grid grid-cols-3 gap-1 text-center font-sans"
-            style={{ fontSize: isTarot ? '8px' : '7.4px' }}
-          >
+          <div className="mt-1.5 font-sans">
             <div
-              className="rounded-[1mm] py-0.5 px-1"
-              style={{ backgroundColor: palette.pillBg, color: palette.pillText }}
-            >
-              <div className="uppercase opacity-75 text-[7px] font-semibold leading-tight">
-                Elemento
-              </div>
-              <div className="font-bold leading-tight">{palette.label}</div>
-            </div>
-            <div
-              className="rounded-[1mm] py-0.5 px-1"
-              style={{ backgroundColor: palette.pillBg, color: palette.pillText }}
-            >
-              <div className="uppercase opacity-75 text-[7px] font-semibold leading-tight">
-                Custo · DT
-              </div>
-              <div className="font-bold leading-tight">
-                {card.custo ?? '3 PD'} · {card.dt ?? 'DT 7'}
-              </div>
-            </div>
-            <div
-              className="rounded-[1mm] py-0.5 px-1"
-              style={{ backgroundColor: palette.pillBg, color: palette.pillText }}
-            >
-              <div className="uppercase opacity-75 text-[7px] font-semibold leading-tight">
-                Alcance
-              </div>
-              <div className="font-bold truncate leading-tight">
-                {card.alcance ?? 'Curto'}
-              </div>
-            </div>
-            <div
-              className="col-span-3 flex items-center justify-between gap-1 px-1.5 py-0.5 rounded-[1mm] border"
+              className="grid grid-cols-3 text-center divide-x"
               style={{
+                backgroundColor: palette.tintBg,
+                borderTop: `0.6px solid ${palette.border}55`,
+                borderBottom: `0.6px solid ${palette.border}55`,
                 borderColor: `${palette.border}55`,
-                backgroundColor: `${palette.tintBg}99`,
                 fontSize: isTarot ? '7.8px' : '7.2px',
               }}
             >
+              <div
+                className="py-1 px-1"
+                style={{ borderColor: `${palette.border}45` }}
+              >
+                <div
+                  className="uppercase tracking-wider text-[6.4px] font-semibold leading-tight"
+                  style={{ color: '#64615A' }}
+                >
+                  Elemento
+                </div>
+                <div
+                  className="font-bold leading-tight mt-0.5"
+                  style={{ color: palette.pillText }}
+                >
+                  {palette.label}
+                </div>
+              </div>
+              <div
+                className="py-1 px-1"
+                style={{ borderColor: `${palette.border}45` }}
+              >
+                <div
+                  className="uppercase tracking-wider text-[6.4px] font-semibold leading-tight"
+                  style={{ color: '#64615A' }}
+                >
+                  Custo · DT
+                </div>
+                <div
+                  className="font-bold leading-tight mt-0.5 tabular-nums"
+                  style={{ color: palette.pillText }}
+                >
+                  {card.custo ?? '3 PD'} · {card.dt ?? 'DT 7'}
+                </div>
+              </div>
+              <div
+                className="py-1 px-1"
+                style={{ borderColor: `${palette.border}45` }}
+              >
+                <div
+                  className="uppercase tracking-wider text-[6.4px] font-semibold leading-tight"
+                  style={{ color: '#64615A' }}
+                >
+                  Alcance
+                </div>
+                <div
+                  className="font-bold truncate leading-tight mt-0.5"
+                  style={{ color: palette.pillText }}
+                >
+                  {card.alcance ?? 'Curto'}
+                </div>
+              </div>
+            </div>
+            <div
+              className="flex items-center justify-between gap-1.5 px-1 py-1"
+              style={{
+                borderBottom: `0.6px solid ${palette.border}40`,
+                fontSize: isTarot ? '7.6px' : '7.1px',
+                color: '#3A3B3F',
+              }}
+            >
               <span className="truncate">
-                <strong>Execução:</strong> {card.execucao ?? '2 ações (1 c/ símbolo)'}
+                <strong style={{ color: '#1A1B1E' }}>Execução:</strong>{' '}
+                {card.execucao ?? '2 ações (1 c/ símbolo)'}
               </span>
               <span className="shrink-0">
-                <strong>Duração:</strong> {card.duracao ?? 'Cena'}
+                <strong style={{ color: '#1A1B1E' }}>Duração:</strong>{' '}
+                {card.duracao ?? 'Cena'}
               </span>
             </div>
           </div>
         )}
 
-        {/* ITEM COST & CHARGES BAR */}
+        {/* ITEM COST & CHARGES HAIRLINE BAR */}
         {card.tipo === 'item' && (card.custo || card.cargas !== undefined) && (
           <div
-            className="mt-1.5 flex items-center justify-between gap-1.5 px-1.5 py-1 rounded-[1mm]"
+            className="mt-1.5 flex items-center justify-between gap-1.5 px-1.5 py-1"
             style={{
               backgroundColor: palette.tintBg,
-              border: `0.6px solid ${palette.border}55`,
-              fontSize: isMini ? '7.2px' : '7.8px',
+              borderTop: `0.6px solid ${palette.border}45`,
+              borderBottom: `0.6px solid ${palette.border}45`,
+              fontSize: isMini ? '7.1px' : '7.6px',
             }}
           >
-            <span className="font-sans font-medium leading-tight text-[#2e261e] min-w-0">
+            <span className="font-sans font-medium leading-tight text-[#2A2B2E] min-w-0">
               <RichText
                 text={card.custo ?? 'Equipamento'}
                 codeBg={palette.pillBg}
@@ -285,9 +321,9 @@ export const CardFace: React.FC<CardFaceProps> = ({ card, displaySize }) => {
               <span
                 className="shrink-0 font-sans font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[2px]"
                 style={{
-                  fontSize: '7px',
+                  fontSize: '6.6px',
                   backgroundColor: palette.accent,
-                  color: '#fff8f2',
+                  color: '#FFFFFF',
                 }}
               >
                 USO ÚNICO
@@ -301,12 +337,12 @@ export const CardFace: React.FC<CardFaceProps> = ({ card, displaySize }) => {
                 {Array.from({ length: card.cargas }).map((_, idx) => (
                   <span
                     key={idx}
-                    className="inline-block rounded-full border-[1.2px]"
+                    className="inline-block rounded-full border-[1.1px]"
                     style={{
-                      width: '2.5mm',
-                      height: '2.5mm',
+                      width: '2.4mm',
+                      height: '2.4mm',
                       borderColor: palette.headerBg,
-                      backgroundColor: '#fffdf8',
+                      backgroundColor: '#FFFFFF',
                     }}
                   />
                 ))}
@@ -315,18 +351,22 @@ export const CardFace: React.FC<CardFaceProps> = ({ card, displaySize }) => {
           </div>
         )}
 
-        {/* ALA COST STRIP */}
+        {/* ALA COST HAIRLINE STRIP */}
         {card.tipo === 'ala' && card.custo && (
           <div
-            className="mt-1.5 px-2 py-1 rounded-[1mm] font-sans"
+            className="mt-1.5 px-2 py-1 font-sans"
             style={{
               backgroundColor: palette.tintBg,
-              border: `0.6px solid ${palette.border}55`,
-              fontSize: '8.2px',
+              borderTop: `0.6px solid ${palette.border}45`,
+              borderBottom: `0.6px solid ${palette.border}45`,
+              fontSize: '8px',
             }}
           >
-            <strong className="uppercase text-[7.2px] tracking-wider opacity-80 mr-1">
-              Obra / Estado:
+            <strong
+              className="uppercase text-[6.8px] tracking-wider mr-1.5"
+              style={{ color: '#5E5B54' }}
+            >
+              Obra / Estado
             </strong>
             <RichText text={card.custo} codeBg={palette.pillBg} />
           </div>
@@ -339,76 +379,77 @@ export const CardFace: React.FC<CardFaceProps> = ({ card, displaySize }) => {
         className="relative z-10 flex-1 flex flex-col justify-start my-1.5 min-h-0 overflow-hidden"
       >
         {card.tipo === 'ala' ? (
-          <div className="flex flex-col gap-1.5 h-full justify-between">
-            <div
-              className="rounded-[1mm] p-1.5"
-              style={{
-                backgroundColor: 'rgba(255,255,255,0.56)',
-                border: `0.6px solid ${palette.border}44`,
-              }}
-            >
+          <div className="flex flex-col h-full justify-between gap-2">
+            {/* Benefício Permanente — clean typographic section */}
+            <div className="px-1 pt-0.5">
               <div
-                className="font-sans font-bold uppercase tracking-wider mb-0.5"
-                style={{ fontSize: '7.4px', color: palette.headerBg }}
+                className="font-sans font-bold uppercase tracking-[0.12em] mb-0.5"
+                style={{ fontSize: '6.8px', color: palette.headerBg }}
               >
                 Benefício Permanente
               </div>
-              <div className="font-book text-[9.8px] leading-[1.3]">
+              <div className="font-book text-[9.8px] leading-[1.34] text-[#1A1B1E]">
                 <RichText text={card.beneficio || card.efeito} codeBg={palette.pillBg} />
               </div>
             </div>
 
+            {/* Vantagem de Preparação — left accent bar + subtle wash */}
             {card.preparo && (
               <div
-                className="rounded-[1mm] p-1.5"
+                className="px-2 py-1.5"
                 style={{
-                  backgroundColor: `${palette.pillBg}88`,
-                  border: `0.6px solid ${palette.border}55`,
+                  backgroundColor: palette.tintBg,
+                  borderLeft: `2px solid ${palette.accent}`,
                 }}
               >
                 <div
-                  className="font-sans font-bold uppercase tracking-wider mb-0.5"
-                  style={{ fontSize: '7.4px', color: palette.accent }}
+                  className="font-sans font-bold uppercase tracking-[0.12em] mb-0.5"
+                  style={{ fontSize: '6.8px', color: palette.accent }}
                 >
                   Vantagem de Preparação (1×/jornada)
                 </div>
-                <div className="font-book text-[9.4px] leading-[1.28]">
-                  <RichText text={card.preparo} codeBg="rgba(255,255,255,0.75)" />
+                <div className="font-book text-[9.4px] leading-[1.3] text-[#1A1B1E]">
+                  <RichText text={card.preparo} codeBg="rgba(255,255,255,0.8)" />
                 </div>
               </div>
             )}
 
-            {/* Resident write-in line + Training Clock */}
+            {/* Resident write-in line + Training Clock separated by delicate hairline */}
             <div
-              className="rounded-[1mm] px-2 py-1.5 flex items-center justify-between gap-2"
+              className="pt-2 px-1 flex items-center justify-between gap-3"
               style={{
-                backgroundColor: 'rgba(255,255,255,0.72)',
-                border: `0.6px dashed ${palette.border}88`,
+                borderTop: `0.6px solid ${palette.border}50`,
               }}
             >
               <div className="flex-1 min-w-0">
-                <div className="font-sans uppercase font-semibold text-[7px] tracking-wider opacity-75">
+                <div
+                  className="font-sans uppercase font-semibold text-[6.7px] tracking-[0.12em]"
+                  style={{ color: '#64615A' }}
+                >
                   Morador Residente
                 </div>
                 <div
-                  className="border-b mt-2.5"
-                  style={{ borderColor: `${palette.border}99` }}
+                  className="border-b mt-3"
+                  style={{ borderColor: `${palette.border}80` }}
                 />
               </div>
               <div className="shrink-0 text-right">
-                <div className="font-sans uppercase font-semibold text-[7px] tracking-wider opacity-75 mb-1">
+                <div
+                  className="font-sans uppercase font-semibold text-[6.7px] tracking-[0.12em] mb-1.5"
+                  style={{ color: '#64615A' }}
+                >
                   Relógio de Treino
                 </div>
                 <div className="flex items-center gap-1 justify-end">
                   {Array.from({ length: card.relogio ?? 4 }).map((_, i) => (
                     <span
                       key={i}
-                      className="inline-block rounded-full border-[1.3px]"
+                      className="inline-block rounded-full border-[1.2px]"
                       style={{
-                        width: '3.2mm',
-                        height: '3.2mm',
+                        width: '3.1mm',
+                        height: '3.1mm',
                         borderColor: palette.headerBg,
-                        backgroundColor: '#ffffff',
+                        backgroundColor: '#FFFFFF',
                       }}
                     />
                   ))}
@@ -417,38 +458,58 @@ export const CardFace: React.FC<CardFaceProps> = ({ card, displaySize }) => {
             </div>
           </div>
         ) : (
-          <div className="flex flex-col justify-between h-full gap-1">
+          <div className="flex flex-col justify-between h-full gap-1.5">
             {card.exemplo && (
               <div
-                className="text-center font-sans font-bold uppercase tracking-wider py-0.5 rounded-[1mm]"
+                className="font-book italic text-center py-0.5"
                 style={{
-                  fontSize: '7px',
-                  backgroundColor: '#f3d9a4',
-                  color: '#5c3c09',
-                  border: '0.6px dashed #9e7322',
+                  fontSize: '7.4px',
+                  color: palette.accent,
+                  borderBottom: `0.5px solid ${palette.border}45`,
                 }}
               >
-                Molde Editável · Substitua pelo seu Ritual
+                Molde editável — substitua pelo ritual da mesa
               </div>
             )}
+
             <div
               className={`font-book flex-1 ${bodyClass}`}
-              style={{ padding: isMini ? '0.4mm 0.3mm' : '0.7mm 0.7mm' }}
+              style={{
+                padding: isMini ? '0.4mm 0.4mm' : '0.8mm 0.8mm',
+                color: '#1A1B1E',
+              }}
             >
               <RichText text={card.efeito} codeBg={palette.pillBg} />
             </div>
 
             {card.flavor && (
-              <div
-                className="font-book italic border-t pt-1"
-                style={{
-                  borderColor: `${palette.border}44`,
-                  color: '#4e4338',
-                  fontSize: isMini ? '7.2px' : isTarot ? '9px' : '8.2px',
-                  lineHeight: 1.24,
-                }}
-              >
-                {card.flavor}
+              <div className="px-0.5">
+                <div className="flex items-center justify-center gap-1.5 mb-1">
+                  <span
+                    className="w-8 h-px"
+                    style={{ backgroundColor: `${palette.border}55` }}
+                  />
+                  <span
+                    className="text-[7px] leading-none"
+                    style={{ color: palette.accent }}
+                  >
+                    ✦
+                  </span>
+                  <span
+                    className="w-8 h-px"
+                    style={{ backgroundColor: `${palette.border}55` }}
+                  />
+                </div>
+                <div
+                  className="font-book italic text-center"
+                  style={{
+                    color: '#52504A',
+                    fontSize: isMini ? '7.2px' : isTarot ? '8.9px' : '8.1px',
+                    lineHeight: 1.25,
+                  }}
+                >
+                  {card.flavor}
+                </div>
               </div>
             )}
           </div>
@@ -459,28 +520,37 @@ export const CardFace: React.FC<CardFaceProps> = ({ card, displaySize }) => {
       <div className="relative z-10">
         {card.tipo === 'ritual' ? (
           <div
-            className="rounded-[1mm] px-1.5 py-1 font-sans font-medium leading-tight"
+            className="px-2 py-1 font-sans leading-tight"
             style={{
-              backgroundColor: palette.headerBg,
-              color: palette.headerText,
-              fontSize: isTarot ? '7.4px' : '7px',
+              backgroundColor: palette.tintBg,
+              borderLeft: `2px solid ${palette.accent}`,
+              color: '#1E1F23',
+              fontSize: isTarot ? '7.3px' : '6.9px',
             }}
           >
-            <strong className="uppercase tracking-wider font-bold">Pagar com a Vida:</strong>{' '}
+            <strong
+              className="uppercase tracking-wider font-bold"
+              style={{ color: palette.pillText }}
+            >
+              Pagar com a Vida:
+            </strong>{' '}
             sem PD suficiente, zere PD e pague o resto em <strong>PV</strong> + role{' '}
             <strong>1d10</strong> (–1 cumulativo) na Tabela do Preço.
           </div>
         ) : (
           <div
-            className="flex items-center justify-between pt-0.5 border-t font-sans font-semibold uppercase tracking-wider"
+            className="flex items-center justify-between pt-1 font-sans font-semibold uppercase tracking-[0.12em]"
             style={{
-              borderColor: `${palette.border}44`,
-              fontSize: isMini ? '7px' : '7.2px',
-              color: '#5e5244',
+              borderTop: `0.5px solid ${palette.border}45`,
+              fontSize: isMini ? '6.6px' : '6.8px',
+              color: '#64615A',
             }}
           >
             <span>{CARD_TYPE_LABELS[card.tipo]}</span>
-            <span className="font-medieval font-semibold">Valgris · Séc. XIII</span>
+            <span style={{ color: palette.accent }}>✦</span>
+            <span className="font-medieval font-semibold tracking-[0.08em]">
+              Valgris · Séc. XIII
+            </span>
           </div>
         )}
       </div>

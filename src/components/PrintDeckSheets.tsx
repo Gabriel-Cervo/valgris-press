@@ -182,7 +182,7 @@ const CardSlotBox: React.FC<{
   const bleedBg =
     effectiveSide === 'back'
       ? card.tipo === 'boato'
-        ? '#241c16'
+        ? '#141518'
         : palette.backBg
       : palette.paperBg;
 
@@ -229,7 +229,7 @@ const CardSlotBox: React.FC<{
                 e.stopPropagation();
                 onEditCard(card);
               }}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-semibold bg-[#141b18]/92 text-[#f3efe6] hover:bg-[#c9954c] hover:text-[#141b18] shadow-md transition-colors"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-semibold bg-[#16171A]/92 text-[#F2F2F3] hover:bg-[#D4A559] hover:text-[#111215] shadow-md transition-colors"
             >
               <Pencil size={10} />
               <span>Editar</span>
@@ -242,7 +242,7 @@ const CardSlotBox: React.FC<{
                   e.stopPropagation();
                   onToggleFlip();
                 }}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-semibold bg-[#141b18]/92 text-[#f3efe6] hover:bg-[#c9954c] hover:text-[#141b18] shadow-md transition-colors"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-semibold bg-[#16171A]/92 text-[#F2F2F3] hover:bg-[#D4A559] hover:text-[#111215] shadow-md transition-colors"
               >
                 <FlipHorizontal2 size={10} />
                 <span>{effectiveSide === 'front' ? 'Verso' : 'Frente'}</span>
@@ -360,7 +360,7 @@ export const PrintDeckSheets: React.FC<PrintDeckSheetsProps> = ({
             >
               {/* Subtle sheet footer outside trim area */}
               <div
-                className="absolute bottom-[1.8mm] left-[8mm] right-[8mm] flex justify-between text-[7px] text-[#7a6d5d] font-sans pointer-events-none"
+                className="absolute bottom-[1.8mm] left-[8mm] right-[8mm] flex justify-between text-[7px] text-[#64615A] font-sans pointer-events-none"
                 style={{ opacity: settings.bleed && size === 'mini' ? 0 : 0.78 }}
               >
                 <span>
