@@ -8,15 +8,15 @@ Idealizado originalmente para a campanha *França Medieval (Vosges do Norte, Sé
 
 ## Prints do funcionamento
 
-### Estúdio em Dark Mode (*Estúdio Obsidiana*) — Itens & Consumíveis (Poker 3×3)
-A folha A4 permanece sempre em papel algodão luminoso fiel à impressão sobre uma mesa silenciosa em obsidiana. A barra lateral traz busca instantânea, seleção em lote (`Shift+Clique`) com ações sob demanda (*hover*) e criação/importação de cartas, enquanto a HUD flutuante controla zoom, ajuste automático (*Fit*), frente/verso e recolhimento da sidebar.
+### Itens & Consumíveis (Poker 3×3)
+Imposição física A4 com 9 cartas Poker (`63 × 88 mm`) por folha, marcas de corte e prévia fiel à impressão. A barra lateral traz busca instantânea, seleção em lote (`Shift+Clique`) com ações sob demanda (*hover*) e criação/importação de cartas, enquanto a HUD flutuante controla zoom, ajuste automático (*Fit*), frente/verso e recolhimento da sidebar.
 
-![Estúdio em Dark Mode — Baralho de Itens Poker 3×3](./docs/screenshots/studio-dark-itens.png)
+![Baralho de Itens & Consumíveis — Poker 3×3](./docs/screenshots/studio-dark-itens.png)
 
-### Light Mode (*Papel Alabastro*) — Rituais em Gutter Fold com Versos Elementais Ilustrados
-Alternador Claro/Escuro no canto superior direito entre **Estúdio Obsidiana** e **Papel Alabastro**. No modo **Gutter Fold (Sanfona)**, cada ritual sai pareado lado a lado com seu verso ilustrado em papel-pergaminho tintado por elemento (*Sangue, Morte, Conhecimento, Energia* — com alternador global e individual entre **Arte 1** e **Arte 2** — e gravura dedicada de *Medo*), além de upload opcional de PNG/JPG próprio por elemento.
+### Rituais em Gutter Fold com Versos Elementais Ilustrados
+No modo **Gutter Fold (Sanfona)**, cada ritual sai pareado lado a lado com seu verso ilustrado em papel-pergaminho tintado por elemento (*Sangue, Morte, Conhecimento, Energia* — com alternador global e individual entre **Arte 1** e **Arte 2** — e gravura dedicada de *Medo*), além de upload opcional de PNG/JPG próprio por elemento.
 
-![Light Mode — Rituais em Gutter Fold com Versos Elementais Ilustrados](./docs/screenshots/studio-light-rituais-gutter.png)
+![Rituais em Gutter Fold com Versos Elementais Ilustrados](./docs/screenshots/studio-light-rituais-gutter.png)
 
 ### Castelo de Valgris — Prancha A4 Dobrável da Base + Biblioteca Infinita
 Em modo foco (sidebar recolhida), a Prancha A4 dobrável ao meio reúne a **Trilha de Nível de Atenção (`0–6`)**, Tesouro em Moedas de Prata, Dado de Suprimento, tabela `1d8` de complicações no castelo e a cola completa dos **22 Arcanos Maiores** da Biblioteca Infinita.
@@ -53,7 +53,6 @@ Editor visual com prévia em tamanho físico real (`Poker`, `Tarot` ou `Mini Eur
   - **Gutter Fold (Sanfona):** frente e verso pareados lado a lado com linha tracejada de dobra central — zero problema de alinhamento de impressora!
   - **Duplex (Espelhado):** gera folha de frente + folha de verso espelhada horizontalmente linha por linha para impressão frente e verso (*Borda Longa*).
 - **Motor de corte & preflight:** marcas de corte SVG com **duplo contraste** (halo claro + traço escuro, visíveis sobre margens brancas ou sangrias escuras), sangria opcional `+3 mm`, aviso de preflight para Mini Euro 4×4 com sangria e checklist rápido de pré-impressão no topo.
-- **2 temas de interface alternáveis:** *Estúdio Obsidiana* (Dark, padrão) e *Papel Alabastro* (Light), persistidos em `localStorage`, mantendo as folhas A4 sempre no papel claro real.
 - **Produtividade de estúdio:** clique direto em qualquer carta na folha A4 para editar, seleção em lote por linha inteira + `Shift+Clique`, desfazer exclusão (`5 s`), exportação/importação JSON e atalhos de teclado (`1–5` abas, `/` buscar, `N` nova carta, `+`/`-`/`0` zoom/Fit, `?` atalhos, `Esc` fechar modal).
 
 ---
@@ -166,8 +165,8 @@ valgris-press/
 │   ├── extract-card-backs.py      # Extração e tratamento das artes conceituais para PNG transparente
 │   └── sync-vault.ts              # Sincronizador automático do vault Obsidian -> vault-deck.json
 └── src/
-    ├── App.tsx                    # Estúdio principal (5 abas, tema dual, HUD flutuante, atalhos)
-    ├── index.css                  # Tokens dos 2 temas e regras físicas @page / @media print A4
+    ├── App.tsx                    # Estúdio principal (5 abas, barra lateral, HUD flutuante e atalhos)
+    ├── index.css                  # Estilos da interface e regras físicas @page / @media print A4
     ├── components/
     │   ├── CardFace.tsx           # Frente das cartas (Item, Condição, Ritual, Ala, Boato)
     │   ├── CardBack.tsx           # Versos heráldicos e delegação para versos elementais
